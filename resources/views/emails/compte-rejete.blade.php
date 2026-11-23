@@ -58,16 +58,15 @@
         </div>
 
         <p class="text">
-            Si vous êtes bien un doctorant inscrit ou un enseignant-chercheur de l'ED-SEG,
-            merci de vous munir de votre numéro de matricule et de contacter le secrétariat
-            pour régulariser votre situation.
+            Les comptes de la plateforme sont réservés à l'équipe administrative de l'ED-SEG.
+            Si vous estimez devoir y avoir accès, merci de contacter le secrétariat.
         </p>
 
         <div class="divider"></div>
 
         <p class="text" style="font-size:13px; color:#94a3b8;">
             Secrétariat ED-SEG —
-            <a href="mailto:contact@edseg-uac.bj" style="color:#0f1f3d;">contact@edseg-uac.bj</a>
+            <a href="mailto:ecoledoctoraleseguac@gmail.com" style="color:#0f1f3d;">ecoledoctoraleseguac@gmail.com</a>
         </p>
     </div>
 

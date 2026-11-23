@@ -21,6 +21,12 @@
             </div>
             @endif
 
+            @if(session('error'))
+            <div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:16px 20px; margin-bottom:32px; font-size:13px; border-left:3px solid #dc2626;">
+                {{ session('error') }}
+            </div>
+            @endif
+
             <div style="margin-bottom:40px;">
                 <p style="font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#C99000; margin-bottom:8px;">
                     Formulaire de contact
@@ -98,9 +104,9 @@
                     </li>
                     <li style="display:flex; gap:12px; margin-bottom:14px; font-size:13px;">
                         <span style="color:#0B6E33; font-size:16px; flex-shrink:0;">✉️</span>
-                        <a href="mailto:{{ $infosEcole['email_contact']->valeur ?? 'contact@edseg-uac.bj' }}"
+                        <a href="mailto:{{ $infosEcole['email_contact']->valeur ?? 'ecoledoctoraleseguac@gmail.com' }}"
                            style="color:#0B6E33; text-decoration:none; font-size:13px;">
-                            {{ $infosEcole['email_contact']->valeur ?? 'contact@edseg-uac.bj' }}
+                            {{ $infosEcole['email_contact']->valeur ?? 'ecoledoctoraleseguac@gmail.com' }}
                         </a>
                     </li>
                 </ul>

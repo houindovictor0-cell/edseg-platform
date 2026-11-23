@@ -51,23 +51,23 @@
             <p>
                 <strong>Vos identifiants de connexion :</strong><br>
                 Email — {{ $user->email }}<br>
-                Mot de passe — celui que vous avez défini lors de votre inscription
+                Mot de passe — celui qui vous a été communiqué par l'administrateur
             </p>
         </div>
 
         <p class="text">
-            Vous pouvez désormais accéder à votre espace personnel pour suivre votre thèse,
-            déposer vos rapports d'avancement, communiquer avec votre directeur de thèse
-            et accéder à l'ensemble des ressources pédagogiques de l'ED-SEG.
+            Vous pouvez désormais vous connecter à l'espace d'administration de l'ED-SEG
+            pour gérer les contenus du site (actualités, doctorants, enseignants, thèses,
+            candidatures, etc.) selon les droits qui vous ont été attribués.
         </p>
 
-        <a href="{{ url('/login') }}" class="btn">Accéder à mon espace →</a>
+        <a href="{{ url('/login') }}" class="btn">Me connecter →</a>
 
         <div class="divider"></div>
 
         <p class="text" style="font-size:13px; color:#94a3b8;">
             Si vous avez des questions, contactez notre secrétariat à
-            <a href="mailto:contact@edseg-uac.bj" style="color:#0f1f3d;">contact@edseg-uac.bj</a>
+            <a href="mailto:ecoledoctoraleseguac@gmail.com" style="color:#0f1f3d;">ecoledoctoraleseguac@gmail.com</a>
         </p>
     </div>
 
@@ -75,7 +75,7 @@
         <p>
             © {{ date('Y') }} École Doctorale des Sciences Économiques et de Gestion<br>
             Université d'Abomey-Calavi — Bénin<br>
-            <a href="{{ url('/') }}">www.edseg-uac.bj</a>
+            <a href="{{ url('/') }}">{{ parse_url(url("/"), PHP_URL_HOST) }}</a>
         </p>
     </div>
 

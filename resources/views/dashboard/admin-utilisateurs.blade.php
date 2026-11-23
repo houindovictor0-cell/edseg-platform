@@ -120,6 +120,9 @@
                             </td>
                             <td>
                                 <div class="actions-cell">
+                                    @if($u->id === auth()->id())
+                                        <span class="badge badge-gold">Vous</span>
+                                    @else
                                     <form action="{{ route('admin.utilisateurs.rejeter', $u->id) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="btn btn-sm btn-danger"
@@ -127,6 +130,7 @@
                                             Désactiver
                                         </button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

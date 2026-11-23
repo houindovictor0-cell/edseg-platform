@@ -16,7 +16,6 @@ class User extends Authenticatable
         'email',
         'password',
         'is_approved', 
-        'role_souhaite',
         'approved_at', 
         'approved_by'
     ];
@@ -44,16 +43,6 @@ class User extends Authenticatable
     public function enseignant()
     {
         return $this->hasOne(Enseignant::class);
-    }
-
-    public function messagesEnvoyes()
-    {
-        return $this->hasMany(Message::class, 'expediteur_id');
-    }
-
-    public function messagesRecus()
-    {
-        return $this->hasMany(Message::class, 'destinataire_id');
     }
 
     public function logs()

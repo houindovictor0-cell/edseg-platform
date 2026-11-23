@@ -24,6 +24,19 @@
         </p>
     </div>
 
+    {{-- ORGANIGRAMME --}}
+    <p class="text-sm font-semibold tracking-widest uppercase text-[#C99000] mb-6">Organigramme</p>
+    <figure class="mb-16 border border-gray-200 bg-white p-2 sm:p-4">
+        <a href="/images/organigramme-ed-seg.png" target="_blank" rel="noopener">
+            <img src="/images/organigramme-ed-seg.png"
+                 alt="Organigramme de l'École Doctorale des Sciences Économiques et de Gestion : direction, coordonnateurs de Masters, secrétariat, services comptable, informatique, scolarité et documentation"
+                 class="w-full h-auto" loading="lazy">
+        </a>
+        <figcaption class="text-xs text-gray-500 mt-3 px-2">
+            Organigramme officiel de l'ED-SEG. Les postes écrits en gras italique sont des postes à pourvoir. Cliquez pour agrandir.
+        </figcaption>
+    </figure>
+
     {{-- ÉQUIPE DE DIRECTION --}}
     <p class="text-sm font-semibold tracking-widest uppercase text-[#C99000] mb-6">Équipe de direction</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
@@ -91,12 +104,16 @@
 
 $directeurEcole = 'HOUNKOU Cossi Emmanuel';
 
+if (!function_exists('rangGrade')) {
 function rangGrade(string $grade): int {
     if (str_contains($grade, 'Titulaire')) return 0;
     if (str_contains($grade, 'Agrégé')) return 1;
     return 2;
 }
 
+}
+
+if (!function_exists('trierParDirecteurPuisGrade')) {
 function trierParDirecteurPuisGrade(array $liste, string $directeurEcole): array {
     usort($liste, function ($a, $b) use ($directeurEcole) {
         $aDirecteur = $a[0] === $directeurEcole;
@@ -107,6 +124,7 @@ function trierParDirecteurPuisGrade(array $liste, string $directeurEcole): array
         return rangGrade($a[1]) <=> rangGrade($b[1]);
     });
     return $liste;
+}
 }
 
                 $economie_uac = [

@@ -58,11 +58,6 @@ protected $fillable = [
         return $this->belongsTo(Mention::class);
     }
 
-    public function archives()
-{
-    return $this->morphMany(Archive::class, 'archivable')->orderByDesc('date_evenement');
-}
-
     public function getPhotoUrlAttribute(): string
     {
         if (!$this->photo) return '/images/avatar.png';

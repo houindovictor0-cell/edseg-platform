@@ -151,6 +151,10 @@ class PageController extends Controller
                 }
             );
         } catch (\Exception $e) {
+            \Log::error('Mail contact : ' . $e->getMessage());
+
+            return redirect()->back()->withInput()->with('error',
+                "Votre message n'a pas pu être envoyé. Veuillez réessayer plus tard ou nous contacter directement par téléphone.");
         }
 
         return redirect()->back()->with('success', 'Votre message a été envoyé. Nous vous répondrons dans les meilleurs délais.');

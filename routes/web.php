@@ -38,7 +38,8 @@ Route::prefix('ecole-doctorale')->group(function () {
     Route::get('/organisation', [PageController::class, 'organisation'])->name('ecole.organisation');
     Route::get('/partenaires', [PageController::class, 'partenaires'])->name('ecole.partenaires');
 });
-Route::get('/ecole/organisation', [PageController::class, 'organisation'])->name('ecole.organisation');
+// Ancien URL conservé (sans nom, pour ne pas dupliquer ecole.organisation)
+Route::get('/ecole/organisation', [PageController::class, 'organisation']);
 // ─────────────────────────────────────────────────────────
 //  FORMATION
 // ─────────────────────────────────────────────────────────
@@ -80,6 +81,7 @@ Route::prefix('cooperation')->group(function () {
     Route::get('/national', [CooperationController::class, 'national'])->name('cooperation.national');
     Route::get('/international', [CooperationController::class, 'international'])->name('cooperation.international');
     Route::get('/mobilite', [CooperationController::class, 'mobilite'])->name('cooperation.mobilite');
+    Route::get('/mobilite/{id}', [CooperationController::class, 'bourse'])->name('cooperation.bourse');
     Route::get('/partenaire/{id}', [CooperationController::class, 'partenaire'])->name('cooperation.partenaire');
 });
 // ─────────────────────────────────────────────────────────
@@ -159,9 +161,6 @@ Route::middleware(['auth', 'approved'])->group(function () {
         Route::post('/seminaires/{id}/images', [SeminaireAdminController::class, 'storeImages'])->name('admin.seminaires.images.store');
         Route::delete('/seminaires/images/{id}', [SeminaireAdminController::class, 'destroyImage'])->name('admin.seminaires.images.destroy');
         // Bourses
-        // Bourses publiques
-        Route::get('/cooperation/mobilite', [CooperationController::class, 'mobilite'])->name('cooperation.mobilite');
-        Route::get('/cooperation/mobilite/{id}', [CooperationController::class, 'bourse'])->name('cooperation.bourse');
         Route::get('/bourses', [BourseAdminController::class, 'index'])->name('admin.bourses');
         Route::post('/bourses', [BourseAdminController::class, 'store'])->name('admin.bourses.store');
         Route::put('/bourses/{id}', [BourseAdminController::class, 'update'])->name('admin.bourses.update');

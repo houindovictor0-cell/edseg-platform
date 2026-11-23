@@ -204,6 +204,13 @@ class DashboardController extends Controller
     {
         $user = User::findOrFail($id);
 
+        // Garde-fou : un admin ne peut pas désactiver son propre compte (verrouillage du backoffice).
+        // Comme l'admin connecté reste toujours actif, il reste au moins un admin actif.
+        if ($user->id === Auth::id()) {
+            return redirect()->back()
+                ->with('error', 'Vous ne pouvez pas désactiver votre propre compte.');
+        }
+
         Logger::log(
             "Compte désactivé — {$user->name}",
             'User',

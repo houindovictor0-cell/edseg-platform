@@ -20,7 +20,6 @@ public function documents()
 }
     public function doctorant() { return $this->belongsTo(Doctorant::class); }
     public function directeur() { return $this->belongsTo(Enseignant::class, 'directeur_id'); }
-    public function rapports()  { return $this->hasMany(RapportAvancement::class); }
     public function soutenance(){ return $this->hasOne(Soutenance::class); }
 }
 

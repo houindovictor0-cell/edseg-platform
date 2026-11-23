@@ -155,7 +155,7 @@
                             Vous remplissez les conditions ?
                         </p>
                         <p style="font-size:11px; color:rgba(255,255,255,0.6);">
-                            Déposez votre candidature avant le 30 juin 2026
+                            Consultez les pièces à fournir et les dates de la campagne
                         </p>
                     </div>
                     <a href="{{ route('admission.candidature') }}"
@@ -287,13 +287,13 @@
             {{-- CTA Candidature --}}
             <div style="background:#0B6E33; padding:28px 24px; text-align:center;">
                 <p style="font-size:9px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#F5B400; margin-bottom:12px;">
-                    Campagne 2026–2027
+                    Admission en doctorat
                 </p>
                 <p class="garamond" style="font-size:22px; color:white; margin-bottom:8px; line-height:1.2;">
                     Prêt à rejoindre l'ED-SEG ?
                 </p>
                 <p style="font-size:12px; color:rgba(255,255,255,0.55); margin-bottom:24px; line-height:1.5;">
-                    Dossiers acceptés jusqu'au 30 juin 2026
+                    Dépôt des dossiers au Secrétariat Administratif
                 </p>
                 <a href="{{ route('admission.candidature') }}"
                    style="display:block; background:#F5B400; color:white; text-decoration:none; padding:14px; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; transition:background 0.2s; margin-bottom:10px;"

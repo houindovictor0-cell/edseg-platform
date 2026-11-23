@@ -94,7 +94,7 @@
 
         <p class="text" style="font-size:13px; color:#94a3b8;">
             Secrétariat ED-SEG —
-            <a href="mailto:contact@edseg-uac.bj" style="color:#0f1f3d;">contact@edseg-uac.bj</a>
+            <a href="mailto:ecoledoctoraleseguac@gmail.com" style="color:#0f1f3d;">ecoledoctoraleseguac@gmail.com</a>
         </p>
     </div>
 

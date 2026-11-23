@@ -95,10 +95,10 @@
 
             <div class="bg-[#0B6E33] text-white p-8">
                 <p class="text-[10px] font-semibold tracking-widest uppercase text-[#F5B400] mb-4">
-                    Candidature 2026–2027
+                    Admission en doctorat
                 </p>
                 <p class="text-emerald-100 text-sm leading-relaxed mb-6">
-                    Les inscriptions en doctorat sont ouvertes. Déposez votre dossier avant le 30 juin 2026.
+                    Consultez les conditions d'accès, les pièces à fournir et les dates des campagnes d'admission.
                 </p>
                 <a href="{{ route('admission.candidature') }}"
                    class="block text-center text-xs font-semibold tracking-widest uppercase bg-[#F5B400] hover:bg-[#C99000] text-white px-6 py-3.5 transition">

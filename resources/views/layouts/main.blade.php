@@ -278,11 +278,11 @@
                         <p class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#CE1126] mb-4">Calendrier</p>
                         <a href="/admission/calendrier" class="block py-3 group/item">
                             <p class="text-xs font-semibold text-[#0B6E33] group-hover/item:text-[#128A46] transition mb-0.5">Calendrier & Résultats</p>
-                            <p class="text-[11px] text-gray-500 leading-snug">Dates clés de la campagne 2026–2027</p>
+                            <p class="text-[11px] text-gray-500 leading-snug">Communiqué et dates de la campagne d'admission</p>
                         </a>
                         <div class="mt-6 bg-amber-50 border border-amber-200 p-4">
-                            <p class="text-[10px] font-bold tracking-widest uppercase text-amber-700 mb-1">En cours</p>
-                            <p class="text-xs text-amber-800 font-medium">Clôture le 30 juin 2026</p>
+                            <p class="text-[10px] font-bold tracking-widest uppercase text-amber-700 mb-1">Dernier appel à candidature</p>
+                            <p class="text-xs text-amber-800 font-medium">Dossiers du 8 au 30 septembre 2025</p>
                         </div>
                     </div>
                     <a href="/admission/candidature" class="flex items-center justify-between bg-[#0B6E33] hover:bg-[#C99000] transition px-6 py-4 self-end w-48 group/cta">
@@ -560,8 +560,8 @@
                         <li>{{ $infosEcole['adresse']->valeur ?? 'Campus UAC, Abomey-Calavi, Bénin' }}</li>
                         <li>{{ $infosEcole['telephone']->valeur ?? '+229 XX XX XX XX' }}</li>
                         <li>
-                            <a href="mailto:{{ $infosEcole['email_contact']->valeur ?? 'contact@edseg-uac.bj' }}" class="hover:text-white transition">
-                                {{ $infosEcole['email_contact']->valeur ?? 'contact@edseg-uac.bj' }}
+                            <a href="mailto:{{ $infosEcole['email_contact']->valeur ?? 'ecoledoctoraleseguac@gmail.com' }}" class="hover:text-white transition">
+                                {{ $infosEcole['email_contact']->valeur ?? 'ecoledoctoraleseguac@gmail.com' }}
                             </a>
                         </li>
                     </ul>

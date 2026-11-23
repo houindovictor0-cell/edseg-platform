@@ -435,10 +435,10 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
 
             @foreach([
-                ['01', 'Déposer une candidature', 'Accédez au formulaire de candidature en ligne pour le doctorat 2026–2027.', 'Candidater', '/admission/candidature', '#0B6E33', 'white'],
+                ['01', 'Déposer une candidature', 'Consultez les conditions d\'accès et accédez au formulaire de candidature en ligne pour le doctorat.', 'Candidater', '/admission/candidature', '#0B6E33', 'white'],
                 ['02', 'Bibliothèque des thèses', 'Consultez et téléchargez les 85 thèses soutenues au sein de l\'ED-SEG.', 'Consulter', '/recherche/theses', '#F5B400', 'dark'],
                 ['03', 'Séminaires doctoraux', 'Calendrier des séminaires scientifiques et supports des sessions passées.', 'Voir le calendrier', '/formation/seminaires', '#CE1126', 'white'],
-                ['04', 'Espace membres', 'Doctorants et enseignants, accédez à votre espace personnel sécurisé.', 'Se connecter', '/login', '#F5B400', 'dark'],            ] as [$num, $titre, $desc, $cta, $url, $couleur, $ton])
+                ['04', 'Espace administration', 'Accès réservé à l\'équipe administrative de l\'ED-SEG.', 'Se connecter', '/login', '#F5B400', 'dark'],            ] as [$num, $titre, $desc, $cta, $url, $couleur, $ton])
             <a href="{{ $url }}"
                class="group relative overflow-hidden block rounded-xl transition-transform duration-300 hover:-translate-y-1.5"
                style="background:{{ $couleur }};">

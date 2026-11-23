@@ -11,22 +11,17 @@ image="/images/slide.jpg"
 
 <section class="max-w-4xl mx-auto px-6 py-16">
     <div class="mb-10">
-        <p class="text-[#C99000] text-xs font-semibold uppercase tracking-widest mb-2">Année 2026–2027</p>
+        <p class="text-[#C99000] text-xs font-semibold uppercase tracking-widest mb-2">Année académique 2025–2026</p>
         <h2 class="text-2xl font-bold text-[#0B6E33]" style="font-family: 'Poppins', serif;">
-            Calendrier des admissions
+            Dernier appel à candidature
         </h2>
     </div>
 
     <div class="space-y-4">
         @foreach([
-            ['Ouverture des candidatures', '1er avril 2026', 'termine', 'Les dossiers sont acceptés en ligne via le formulaire de candidature.'],
-            ['Clôture des candidatures', '30 juin 2026', 'en_cours', 'Aucun dossier ne sera accepté après cette date.'],
-            ['Examen des dossiers', 'Juillet 2026', 'a_venir', 'La commission scientifique examine les dossiers reçus.'],
-            ['Résultats de présélection', '15 août 2026', 'a_venir', 'Les candidats présélectionnés seront contactés par email.'],
-            ['Entretiens de sélection', 'Septembre 2026', 'a_venir', 'Entretien en présentiel ou en visioconférence avec la commission.'],
-            ['Résultats définitifs', '30 septembre 2026', 'a_venir', 'Publication des résultats définitifs sur le site.'],
-            ['Inscriptions administratives', 'Octobre 2026', 'a_venir', 'Les candidats admis procèdent à leur inscription officielle à l\'UAC.'],
-            ['Début de la formation', 'Novembre 2026', 'a_venir', 'Rentrée doctorale et séminaire d\'intégration.'],
+            ['Communiqué d\'appel à candidature', '28 août 2025', 'termine', 'Appel ouvert aux titulaires d\'un Diplôme d\'Études Approfondies (DEA) ou d\'un Master recherche en Économie ou en Gestion souhaitant s\'inscrire en première année de thèse de doctorat (communiqué n°597-2025/UAC/ED-SEG/D/DA/SA).'],
+            ['Dépôt des dossiers de candidature', 'Du 8 au 30 septembre 2025, 16 h', 'termine', 'Les dossiers étaient reçus au Secrétariat Administratif de l\'École, au Campus Universitaire de Cotonou – Gbégamey. Le 30 septembre à 16 h était un délai de rigueur.'],
+            ['Prochaine campagne d\'admission', 'Dates à annoncer', 'a_venir', 'Les dates de la prochaine campagne seront publiées par communiqué officiel de l\'École Doctorale.'],
         ] as [$etape, $date, $statut, $detail])
         <div class="flex gap-5 p-5 border border-gray-200 hover:border-[#0B6E33] transition items-start">
             <div class="flex-shrink-0 w-3 h-3 rounded-full mt-1.5
@@ -49,10 +44,10 @@ image="/images/slide.jpg"
     <div class="mt-10 bg-[#F5F7FA] border border-gray-200 p-6 text-sm text-[#1A1A1A]">
         <p class="font-semibold text-[#0B6E33] mb-2">📌 Note importante</p>
         <p class="leading-relaxed">
-            Ce calendrier est donné à titre indicatif et peut être modifié. Les candidats sont invités à
-            consulter régulièrement cette page et à vérifier leurs emails pour tout changement.
-            Pour toute question, contactez-nous à <a href="mailto:contact@edseg-uac.bj"
-            class="text-[#0B6E33] underline">contact@edseg-uac.bj</a>.
+            Les candidats sont invités à consulter régulièrement cette page pour connaître les dates de la
+            prochaine campagne. Pour tout renseignement, adressez-vous au Secrétariat Administratif
+            (tél. 01 97 77 50 79) ou écrivez-nous à <a href="mailto:ecoledoctoraleseguac@gmail.com"
+            class="text-[#0B6E33] underline">ecoledoctoraleseguac@gmail.com</a>.
         </p>
     </div>
 </section>

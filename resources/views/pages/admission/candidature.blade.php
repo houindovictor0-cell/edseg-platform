@@ -4,7 +4,7 @@
 
 <x-page-hero
     titre="Déposer ma candidature"
-    soustitre="Formulaire de candidature en ligne — Doctorat 2026–2027"
+    soustitre="Formulaire de candidature en ligne"
 image="/images/slide.jpg"
     :breadcrumb="['Admission' => null, 'Candidature' => null]"
 />
@@ -99,6 +99,13 @@ image="/images/slide.jpg"
         }
         .cand-btn:hover { background: #128A46; }
     </style>
+
+    <div style="background:#fffbeb; border:1px solid #fde68a; border-left:3px solid #C99000; padding:16px 20px; margin-bottom:28px; font-size:13px; color:#78350f; line-height:1.6;">
+        <strong>Rappel :</strong> conformément aux communiqués de l'École Doctorale, le dossier de candidature complet
+        (pièces en version papier et numérique sur clé USB) est reçu au Secrétariat Administratif, Campus Universitaire de
+        Cotonou – Gbégamey. Renseignements : 01 97 77 50 79. Consultez les
+        <a href="{{ route('admission.conditions') }}" style="text-decoration:underline;">conditions d'accès et pièces à fournir</a>.
+    </div>
 
     <form action="{{ route('admission.soumettre') }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -223,8 +230,9 @@ image="/images/slide.jpg"
                        class="cand-input" style="padding:8px 14px; cursor:pointer;">
                 @error('dossier_fichier')<div class="cand-error">{{ $message }}</div>@enderror
                 <p style="font-size:11px; color:#1A1A1A; margin-top:6px; line-height:1.5;">
-                    Le dossier doit inclure : CV, lettre de motivation, diplômes,
-                    relevés de notes, lettres de recommandation, accord du directeur.
+                    Le dossier doit inclure les pièces de la liste officielle (voir les conditions d'accès) :
+                    CV, lettre de motivation, diplômes et relevés de notes certifiés, mémoire de Master ou de DEA,
+                    avant-projet de recherche, engagement écrit du directeur de thèse, etc.
                 </p>
             </div>
         </fieldset>

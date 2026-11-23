@@ -114,7 +114,7 @@
 
         <p class="text" style="font-size:13px; color:#94a3b8;">
             Pour toute question — Secrétariat ED-SEG :
-            <a href="mailto:contact@edseg-uac.bj" style="color:#0f1f3d;">contact@edseg-uac.bj</a>
+            <a href="mailto:ecoledoctoraleseguac@gmail.com" style="color:#0f1f3d;">ecoledoctoraleseguac@gmail.com</a>
         </p>
     </div>
 
@@ -122,7 +122,7 @@
         <p>
             © {{ date('Y') }} École Doctorale des Sciences Économiques et de Gestion<br>
             Université d'Abomey-Calavi — Bénin<br>
-            <a href="{{ url('/') }}">www.edseg-uac.bj</a>
+            <a href="{{ url('/') }}">{{ parse_url(url("/"), PHP_URL_HOST) }}</a>
         </p>
     </div>
 

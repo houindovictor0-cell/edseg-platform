@@ -18,7 +18,7 @@ image="/images/slide.jpg"
     </h2>
     <div class="space-y-3 text-sm text-[#1A1A1A]">
         @foreach([
-            ['Diplôme requis', 'Être titulaire d\'un Master.'],
+            ['Diplôme requis', 'Être titulaire d\'un Diplôme d\'Études Approfondies (DEA) ou d\'un Master recherche en Économie ou en Gestion.'],
             ['Moyenne requise', 'Avoir obtenu une moyenne d\'au moins 14/20 en Master.'],
             ['Aptitude au cours préparatoire', 'Être apte à suivre un an de cours préparatoire au doctorat.'],
             ['Réussite du test', 'Réussir le test de fin de cours préparatoire pour être définitivement admis au doctorat.'],
@@ -64,19 +64,36 @@ image="/images/slide.jpg"
 
     <aside class="space-y-6">
         <div class="bg-[#0B6E33] text-white p-6">
-<h4 class="font-bold text-sm uppercase tracking-wide mb-4 text-[#CE1126]">Pièces du dossier</h4>            <ul class="space-y-2 text-sm text-emerald-100">
+<h4 class="font-bold text-sm uppercase tracking-wide mb-1 text-[#CE1126]">Pièces du dossier</h4>
+            <p class="text-xs text-emerald-200 mb-4">1ʳᵉ inscription en thèse en Économie et en Gestion</p>
+            <ul class="space-y-2 text-sm text-emerald-100">
                 @foreach([
-                    'CV académique détaillé',
+                    'Demande d\'inscription adressée au Directeur de l\'École Doctorale',
+                    'Fiche de renseignements à remplir',
                     'Lettre de motivation',
-                    'Projet de recherche (5-10 pages)',
-                    'Copies des diplômes et relevés de notes',
-                    'Lettre d\'accord du directeur de thèse',
-                    '2 lettres de recommandation',
-                    'Pièce d\'identité',
+                    'Photocopie légalisée de l\'acte de naissance',
+                    'Curriculum Vitae',
+                    'Photocopies certifiées du baccalauréat (ou diplôme équivalent) et des autres diplômes universitaires obtenus',
+                    'Photocopies certifiées des relevés de notes de toute la formation universitaire précédente',
+                    'Attestation de connaissance en langue anglaise (HAPPY SCIENCE, TBC ou CEBELAE) ; authentification des diplômes étrangers',
+                    'Copie du mémoire de recherche de Master ou du DEA',
+                    'Avant-projet de recherche : titre provisoire, présentation soulignant les aspects originaux par rapport à l\'état de l\'art, plan de travail',
+                    'Preuve de financement acquis pour le projet de recherche',
+                    'Engagement écrit du Directeur de thèse pressenti',
+                    'Une (01) photo d\'identité',
+                    'Certificat de nationalité',
+                    'Certificat d\'individualité (en cas d\'erreur sur le nom et les prénoms)',
+                    'Récépissé de paiement de 20 000 FCFA : frais d\'étude de dossier, non remboursables',
+                    'Récépissé de paiement de 2 000 FCFA : frais d\'étude de dossier du Conseil Universitaire d\'Orientation (CUO)',
                 ] as $piece)
                 <li class="flex gap-2"><span class="text-[#F5B400]">✓</span> {{ $piece }}</li>
                 @endforeach
             </ul>
+            <p class="text-xs text-emerald-200 mt-4 leading-relaxed">
+                Dossier de candidature en version papier et numérique (clé USB), à mettre dans une chemise à sangle portant
+                le nom et prénoms, les contacts / e-mail et la filière choisie. Les coordonnées de paiement sont précisées
+                dans la liste officielle affichée à l'École Doctorale ; renseignements au Secrétariat Administratif : 01 97 77 50 79.
+            </p>
         </div>
         <a href="{{ route('admission.candidature') }}"
            class="block text-center bg-[#F5B400] hover:bg-[#C99000] text-white text-sm font-bold px-4 py-4 transition">

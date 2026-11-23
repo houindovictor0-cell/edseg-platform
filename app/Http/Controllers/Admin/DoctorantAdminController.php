@@ -16,7 +16,7 @@ class DoctorantAdminController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Doctorant::with(['user', 'directeur', 'specialiteRef', 'resultatsAnnuels'])->orderBy('nom');
+        $query = Doctorant::with(['user', 'directeur', 'specialiteRef', 'mention', 'resultatsAnnuels'])->orderBy('nom');
         if ($request->filled('statut')) {
             $query->where('statut', $request->statut);
         }
@@ -85,7 +85,7 @@ class DoctorantAdminController extends Controller
     public function edit($id)
     {
         $doctorant   = Doctorant::with(['user', 'resultatsAnnuels'])->findOrFail($id);
-        $doctorants  = Doctorant::with(['user', 'directeur', 'specialiteRef', 'resultatsAnnuels'])->orderBy('nom')->get();
+        $doctorants  = Doctorant::with(['user', 'directeur', 'specialiteRef', 'mention', 'resultatsAnnuels'])->orderBy('nom')->get();
         $directeurs  = Enseignant::where('est_directeur_these', true)->orderBy('nom')->get();
         $specialites = Specialite::with('mention')->orderBy('nom')->get();
         $mentions    = Mention::orderBy('nom')->get();

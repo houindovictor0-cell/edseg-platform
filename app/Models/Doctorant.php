@@ -8,8 +8,9 @@ class Doctorant extends Model
 {
     protected $fillable = [
         'user_id', 'matricule', 'nom', 'prenom', 'telephone', 'email',
-        'nationalite', 'photo', 'specialite', 'specialite_id', 'titre_these',
-        'directeur_id', 'statut', 'annee_inscription', 'date_soutenance_prevue', 'notes',
+        'nationalite', 'photo', 'specialite', 'specialite_id', 'mention_id', 'titre_these',
+        'directeur_id', 'co_encadreur', 'provenance', 'statut', 'annee_inscription',
+        'annee_etude', 'date_soutenance_prevue', 'notes',
     ];
 
     public function user()
@@ -27,14 +28,14 @@ class Doctorant extends Model
         return $this->belongsTo(Specialite::class, 'specialite_id');
     }
 
+    public function mention()
+    {
+        return $this->belongsTo(Mention::class);
+    }
+
     public function theses()
     {
         return $this->hasMany(These::class);
-    }
-
-    public function rapports()
-    {
-        return $this->hasMany(RapportAvancement::class);
     }
 
     public function soutenances()
@@ -46,11 +47,6 @@ class Doctorant extends Model
     {
         return $this->hasMany(ResultatAnnuelDoctorant::class)->orderByDesc('annee_universitaire');
     }
-
-    public function archives()
-{
-    return $this->morphMany(Archive::class, 'archivable')->orderByDesc('date_evenement');
-}
 
     public function getPhotoUrlAttribute(): string
     {

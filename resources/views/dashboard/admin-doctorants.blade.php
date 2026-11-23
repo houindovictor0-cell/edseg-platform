@@ -63,9 +63,19 @@
                             @endif
                         </td>
                         <td style="font-family:'JetBrains Mono', monospace; font-size:11px;">{{ $d->matricule }}</td>
-                        <td>{{ $d->specialiteRef->nom ?? $d->specialite ?? '—' }}</td>
-                        <td>{{ $d->directeur ? "{$d->directeur->prenom} {$d->directeur->nom}" : '—' }}</td>
-                        <td>{{ $d->annee_inscription }}</td>
+                        <td>{{ $d->specialiteRef->nom ?? $d->specialite ?? $d->mention->nom ?? '—' }}</td>
+                        <td>
+                            {{ $d->directeur ? "{$d->directeur->prenom} {$d->directeur->nom}" : '—' }}
+                            @if($d->co_encadreur)
+                            <p style="font-size:10px; color:var(--text-muted);">Co-encadreur : {{ $d->co_encadreur }}</p>
+                            @endif
+                        </td>
+                        <td>
+                            {{ $d->annee_inscription }}
+                            @if($d->annee_etude)
+                            <p style="font-size:10px; color:var(--text-muted);">{{ $d->annee_etude }}{{ $d->annee_etude == 1 ? 'ʳᵉ' : 'ᵉ' }} année</p>
+                            @endif
+                        </td>
                         <td>
                             <span class="badge {{ match($d->statut) {
                                 'actif' => 'badge-green',

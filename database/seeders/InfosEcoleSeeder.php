@@ -20,7 +20,7 @@ class InfosEcoleSeeder extends Seeder
             ['cle' => 'telephone',          'valeur' => '+229 01 97 68 98 77',                                        'label' => 'Téléphone Directeur',   'type' => 'text'],
             ['cle' => 'telephone_sa',       'valeur' => '+229 01 97 77 50 79',                                        'label' => 'Téléphone Secrétariat', 'type' => 'text'],
             ['cle' => 'email_contact',      'valeur' => 'ecoledoctoraleseguac@gmail.com',                             'label' => 'Email de contact',      'type' => 'email'],
-            ['cle' => 'adresse',            'valeur' => 'Campus Universitaire de Cotonou – Gbégamey 01 BP 1287 Cotonou, Bénin', 'label' => 'Adresse', 'type' => 'text'],
+            ['cle' => 'adresse',            'valeur' => 'Fidjrossè, Cotonou – Bénin','label' => 'Adresse', 'type' => 'text'],
             ['cle' => 'google_maps_lien',   'valeur' => 'https://maps.google.com/?q=6.351452,2.361678',                                                            'label' => 'Lien Google Maps (optionnel)', 'type' => 'url'],
             ['cle' => 'facebook',           'valeur' => '',                                                            'label' => 'Page Facebook',         'type' => 'url'],
             ['cle' => 'linkedin',           'valeur' => '',                                                            'label' => 'Page LinkedIn',         'type' => 'url'],

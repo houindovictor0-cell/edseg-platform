@@ -20,7 +20,7 @@ image="/images/slide.jpg"
     <div class="space-y-4">
         @foreach([
             ['Communiqué d\'appel à candidature', '28 août 2025', 'termine', 'Appel ouvert aux titulaires d\'un Diplôme d\'Études Approfondies (DEA) ou d\'un Master recherche en Économie ou en Gestion souhaitant s\'inscrire en première année de thèse de doctorat (communiqué n°597-2025/UAC/ED-SEG/D/DA/SA).'],
-            ['Dépôt des dossiers de candidature', 'Du 8 au 30 septembre 2025, 16 h', 'termine', 'Les dossiers étaient reçus au Secrétariat Administratif de l\'École, au Campus Universitaire de Cotonou – Gbégamey. Le 30 septembre à 16 h était un délai de rigueur.'],
+            ['Dépôt des dossiers de candidature', 'Du 8 au 30 septembre 2025, 16 h', 'termine', 'Les dossiers étaient reçus au Secrétariat Administratif de l\'École. Le 30 septembre à 16 h était un délai de rigueur.'],
             ['Prochaine campagne d\'admission', 'Dates à annoncer', 'a_venir', 'Les dates de la prochaine campagne seront publiées par communiqué officiel de l\'École Doctorale.'],
         ] as [$etape, $date, $statut, $detail])
         <div class="carte-survol flex gap-5 p-5 items-start">

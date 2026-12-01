@@ -102,8 +102,8 @@ image="/images/slide.jpg"
 
     <div style="background:#fffbeb; border:1px solid #fde68a; border-left:3px solid #C99000; padding:16px 20px; margin-bottom:28px; font-size:13px; color:#78350f; line-height:1.6;">
         <strong>Rappel :</strong> conformément aux communiqués de l'École Doctorale, le dossier de candidature complet
-        (pièces en version papier et numérique sur clé USB) est reçu au Secrétariat Administratif, Campus Universitaire de
-        Cotonou – Gbégamey. Renseignements : 01 97 77 50 79. Consultez les
+        (pièces en version papier et numérique sur clé USB) est reçu au Secrétariat Administratif, à Fidjrossè,
+        Cotonou. Renseignements : 01 97 77 50 79. Consultez les
         <a href="{{ route('admission.conditions') }}" style="text-decoration:underline;">conditions d'accès et pièces à fournir</a>.
     </div>
 

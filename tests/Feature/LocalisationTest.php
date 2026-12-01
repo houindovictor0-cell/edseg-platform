@@ -167,6 +167,40 @@ class LocalisationTest extends TestCase
         $this->assertSame($apres, $this->valeur('google_maps_lien'));
     }
 
+    public static function adressesAvantMigration(): array
+    {
+        $officielle = 'Fidjrossè, Cotonou – Bénin';
+
+        return [
+            'adresse en ligne' => ['Campus Universitaire de Cotonou – Fidjrossè, Bénin', $officielle],
+            'ancienne adresse des scripts' => ['Campus Universitaire de Cotonou – Gbégamey 01 BP 1287 Cotonou, Bénin', $officielle],
+            'saisie différente : seul le quartier change' => ['Bâtiment B, GBEGAMEY, Cotonou', 'Bâtiment B, Fidjrossè, Cotonou'],
+            'autre adresse conservée' => ['Campus de Test, Cotonou', 'Campus de Test, Cotonou'],
+        ];
+    }
+
+    #[DataProvider('adressesAvantMigration')]
+    public function test_la_migration_situe_l_adresse_a_fidjrosse(string $avant, string $apres): void
+    {
+        InfoEcole::where('cle', 'adresse')->update(['valeur' => $avant]);
+
+        (require database_path('migrations/2026_12_01_110000_set_school_address_fidjrosse.php'))->up();
+
+        $this->assertSame($apres, $this->valeur('adresse'));
+    }
+
+    public function test_l_ancienne_adresse_n_apparait_plus_sur_les_pages_d_admission(): void
+    {
+        InfoEcole::where('cle', 'adresse')->delete();
+        $this->seed(\Database\Seeders\InfosEcoleSeeder::class);
+
+        $this->assertSame('Fidjrossè, Cotonou – Bénin', $this->valeur('adresse'));
+
+        foreach (['contact', 'admission.candidature', 'admission.calendrier'] as $page) {
+            $this->get(route($page))->assertOk()->assertDontSee('Gbégamey');
+        }
+    }
+
     public function test_un_lien_nomme_sans_coordonnees_cherche_ce_lieu(): void
     {
         $carte = LienGoogleMaps::carte('https://www.google.com/maps/place/Ecole+Doctorale+ED-SEG', 'Adresse');

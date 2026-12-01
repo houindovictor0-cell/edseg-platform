@@ -72,10 +72,26 @@ class PartenaireSeeder extends Seeder
                 'contact_nom'          => null,
                 'contact_email'        => null,
             ],
+
+            // ── Ajoutés par l'École depuis l'administration ──────────────
+            [
+                'nom'    => 'Ecole Nationale d\'Economie Appliquée et de Management (ENEAM)',
+                'logo'   => 'images/partenaires/logo-eneam.jpg',
+                'type'   => 'universite',
+                'portee' => 'national',
+                'pays'   => 'Bénin',
+            ],
+            [
+                'nom'    => 'Haute Ecole Régionale de Commerce International (HERCI)',
+                'logo'   => 'images/partenaires/logo-herci.jpg',
+                'type'   => 'universite',
+                'portee' => 'national',
+                'pays'   => 'Bénin',
+            ],
         ];
 
         foreach ($partenaires as $data) {
-            Partenaire::create($data);
+            Partenaire::firstOrCreate(['nom' => $data['nom']], $data);
         }
 
         $this->command->info('Partenaires de l\'ED-SEG créés avec succès.');

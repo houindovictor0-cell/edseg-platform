@@ -73,7 +73,7 @@ class LaboratoireSeeder extends Seeder
         ];
 
         foreach ($laboratoires as $data) {
-            Laboratoire::updateOrCreate(['nom' => $data['nom']], $data);
+            Laboratoire::firstOrCreate(['nom' => $data['nom']], $data);
         }
 
         $this->command->info('8 laboratoires affiliés à l\'ED-SEG créés avec succès.');

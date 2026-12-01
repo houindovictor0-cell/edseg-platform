@@ -33,7 +33,7 @@
                     <div style="padding:16px 20px;">
                         <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
                             <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--gold);">
-                                {{ $s->date?->format('d M Y') }}
+                                {{ $s->date?->translatedFormat('d M Y') }}
                             </span>
                             <span class="badge {{ $s->statut === 'a_venir' ? 'badge-blue' : ($s->statut === 'termine' ? 'badge-gray' : 'badge-red') }}">
                                 {{ $s->statut === 'a_venir' ? 'À venir' : ($s->statut === 'termine' ? 'Terminé' : 'Annulé') }}

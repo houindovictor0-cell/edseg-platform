@@ -4,7 +4,7 @@
 
 <x-page-hero
     :titre="$seminaire->titre"
-    :soustitre="$seminaire->date?->format('d M Y') . ' — ' . $seminaire->heure_debut_lisible . ' à ' . $seminaire->heure_fin_lisible . ' — ' . $seminaire->lieu"
+    :soustitre="$seminaire->date?->translatedFormat('d M Y') . ' — ' . $seminaire->heure_debut_lisible . ' à ' . $seminaire->heure_fin_lisible . ' — ' . $seminaire->lieu"
     :image="$seminaire->affiche_url"
     :breadcrumb="['Formation' => null, 'Séminaires' => route('formation.seminaires'), $seminaire->titre => null]"
 />
@@ -95,7 +95,7 @@
                               text-transform:uppercase;color:#F5B400;">Informations pratiques</p>
                 </div>
                 @foreach([
-                    ['Date', $seminaire->date?->format('d M Y')],
+                    ['Date', $seminaire->date?->translatedFormat('d M Y')],
                     ['Horaire', $seminaire->heure_debut_lisible . ' — ' . $seminaire->heure_fin_lisible],
                     ['Lieu', $seminaire->lieu],
                     ['Statut', $seminaire->statut === 'a_venir' ? 'À venir' : ($seminaire->statut === 'termine' ? 'Terminé' : 'Annulé')],
@@ -130,7 +130,7 @@
                             {{ Str::limit($p->titre, 40) }}
                         </p>
                         <p style="font-size:10px;color:#C99000;margin-top:2px;">
-                            {{ $p->date?->format('d M Y') }}
+                            {{ $p->date?->translatedFormat('d M Y') }}
                         </p>
                     </div>
                 </a>

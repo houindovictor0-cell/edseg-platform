@@ -12,8 +12,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
         <div>
             <p class="text-[10px] font-semibold tracking-widest uppercase text-[#C99000] mb-4">Notre histoire</p>
-            <h2 class="garamond text-4xl font-medium text-[#0B6E33] leading-snug mb-8">
-                Former les docteurs qui écrivent l'avenir économique de l'Afrique
+            <h2 class="garamond text-3xl font-medium uppercase text-[#0B6E33] leading-snug mb-8">
+                Former les chercheurs de haut niveau tout en garantissant leur niveau intellectuel
             </h2>
             <div class="space-y-5 text-gray-600 text-[15px] leading-relaxed">
                 {!! nl2br(e($infosEcole['presentation']->valeur ?? "L'École Doctorale des Sciences Économiques et de Gestion (ED-SEG) a été fondée au sein de l'Université d'Abomey-Calavi avec une mission claire : structurer et élever la formation doctorale dans les disciplines économiques et de gestion au Bénin et en Afrique de l'Ouest.")) !!}
@@ -34,7 +34,7 @@
 <section class="max-w-screen-xl mx-auto px-8 py-20">
     <p class="text-[10px] font-semibold tracking-widest uppercase text-[#C99000] mb-4">Historique</p>
     <h2 class="garamond text-3xl font-medium text-[#0B6E33] leading-snug mb-10">
-        Depuis 2006, une école au service de la recherche africaine
+        Depuis 2008, une école au service de la recherche africaine
     </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -169,7 +169,7 @@
 
 <section class="max-w-screen-xl mx-auto px-8 py-16">
     <p class="text-[10px] font-semibold tracking-widest uppercase text-[#C99000] mb-8">En savoir plus</p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-200">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         @foreach([
             ['Missions & Objectifs', 'Comprendre la vocation et les axes stratégiques de l\'ED-SEG', route('ecole.missions')],
             ['Mot du Directeur', 'Message de bienvenue du directeur de l\'École Doctorale', route('ecole.directeur')],
@@ -177,7 +177,7 @@
             ['Partenaires', 'Réseau national et international de l\'ED-SEG', route('ecole.partenaires')],
         ] as [$titre, $desc, $url])
         <a href="{{ $url }}"
-           class="bg-white p-8 group border-t-2 border-transparent hover:border-t-[#0B6E33] hover:bg-[#0B6E33]/4 transition-all duration-300">
+           class="group carte-survol p-8">
             <h4 class="font-semibold text-[#0B6E33] text-sm tracking-wide mb-3">
                 {{ $titre }}
             </h4>

@@ -68,7 +68,7 @@
                 <p style="font-size:9px; letter-spacing:0.15em;
                           text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:4px;">Date limite</p>
                 <p style="font-size:16px; color:{{ $bourse->isExpired() ? '#ef4444' : 'white' }}; font-weight:600;">
-                    {{ $bourse->date_limite->format('d M Y') }}
+                    {{ $bourse->date_limite->translatedFormat('d M Y') }}
                 </p>
             </div>
             @endif
@@ -219,7 +219,7 @@
                         ['Pays', $bourse->pays ?? 'International'],
                         ['Durée', $bourse->duree ?? '—'],
                         ['Montant', $bourse->montant ? number_format($bourse->montant, 0, ',', ' ') . ' FCFA' : '—'],
-                        ['Date limite', $bourse->date_limite?->format('d M Y') ?? '—'],
+                        ['Date limite', $bourse->date_limite?->translatedFormat('d M Y') ?? '—'],
                         ['Statut', $bourse->isExpired() ? 'Clôturée' : ($bourse->active ? 'Ouverte' : 'Inactive')],
                     ] as [$lbl, $val])
                     <div style="display:flex; justify-content:space-between; padding:12px 20px;
@@ -236,7 +236,7 @@
             <div style="background:#0B6E33; padding:24px; text-align:center;">
                 <p style="font-size:9px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
                           color:#F5B400; margin-bottom:10px;">
-                    Deadline — {{ $bourse->date_limite?->format('d M Y') }}
+                    Date limite — {{ $bourse->date_limite?->translatedFormat('d M Y') }}
                 </p>
                 @if($bourse->days_left > 0)
                 <p class="garamond" style="font-size:40px; color:white; line-height:1; margin-bottom:4px;">
@@ -323,7 +323,7 @@
                             {{ $a->titre }}
                         </p>
                         <p style="font-size:10px; color:#CE1126; margin-top:2px;">
-                            {{ $a->date_limite?->format('d M Y') }}
+                            {{ $a->date_limite?->translatedFormat('d M Y') }}
                             @if($a->fichier) · 📎 @endif
                         </p>
                     </div>

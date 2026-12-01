@@ -29,9 +29,11 @@
                 <div style="display:flex;flex-wrap:wrap;gap:20px;font-size:12px;
                             color:#1A1A1A;
                             padding-bottom:20px;border-bottom:1px solid #e5e7eb;">
-                    <span>{{ $these->doctorant?->prenom }} {{ $these->doctorant?->nom }}</span>
+                    @if($these->nom_auteur)
+                    <span style="font-weight:600;">{{ $these->nom_auteur }}</span>
+                    @endif
                     @if($these->date_soutenance)
-                    <span>Soutenu le {{ $these->date_soutenance->format('d M Y') }}</span>
+                    <span>Soutenue en {{ $these->date_soutenance->year }}</span>
                     @endif
                     @if($these->etablissement_cotutelle)
                     <span>Cotutelle : {{ $these->etablissement_cotutelle }}</span>
@@ -75,7 +77,7 @@
             @endif
 
             {{-- Jury --}}
-            @if($these->jury)
+            @if($these->composition_jury)
             <div>
                 <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
                     <span style="font-size:11px;color:#C99000;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">03</span>
@@ -84,7 +86,7 @@
                 </div>
                 <div style="background:#f8fafc;border:1px solid #e5e7eb;padding:24px;">
                     <div style="font-size:14px;color:#1A1A1A;line-height:1.9;">
-                        {!! nl2br(e($these->jury)) !!}
+                        {!! nl2br(e($these->composition_jury)) !!}
                     </div>
                 </div>
             </div>
@@ -123,18 +125,18 @@
                     <p style="font-size:9px;font-weight:700;letter-spacing:0.15em;
                               text-transform:uppercase;color:#F5B400;">Informations</p>
                 </div>
-                @foreach([
-                    ['Auteur', $these->doctorant?->prenom . ' ' . $these->doctorant?->nom],
-                    ['Directeur', $these->directeur?->prenom . ' ' . $these->directeur?->nom],
-                    ['Spécialité', $these->doctorant?->specialite],
-                    ['Date de soutenance', $these->date_soutenance?->format('d M Y')],
-                    ['Mention', $these->mention ?? '—'],
-                    ['Cotutelle', $these->etablissement_cotutelle ?? '—'],
-                ] as [$lbl, $val])
+                @foreach(array_filter([
+                    'Auteur' => $these->nom_auteur,
+                    'Directeur' => $these->nom_directeur,
+                    'Spécialité' => $these->doctorant?->specialite,
+                    'Année de soutenance' => $these->date_soutenance?->year,
+                    'Mention' => $these->mention,
+                    'Cotutelle' => $these->etablissement_cotutelle,
+                ]) as $lbl => $val)
                 <div style="display:flex;justify-content:space-between;padding:12px 20px;
                             border-bottom:1px solid #f1f5f9;font-size:12px;">
                     <span style="color:#1A1A1A;">{{ $lbl }}</span>
-                    <span style="color:#0f172a;font-weight:500;text-align:right;max-width:55%;">{{ $val ?? '—' }}</span>
+                    <span style="color:#0f172a;font-weight:500;text-align:right;max-width:55%;">{{ $val }}</span>
                 </div>
                 @endforeach
             </div>
@@ -173,7 +175,7 @@
                         {{ Str::limit($a->titre, 60) }}
                     </p>
                     <p style="font-size:10px;color:#C99000;">
-                        {{ $a->doctorant?->prenom }} {{ $a->doctorant?->nom }}
+                        {{ $a->nom_auteur }}
                     </p>
                 </a>
                 @endforeach

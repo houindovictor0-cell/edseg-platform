@@ -54,7 +54,7 @@
                             </td>
                             <td style="font-family:'JetBrains Mono', monospace; font-size:11px;">{{ $u->email }}</td>
                             <td style="font-size:11px; font-family:'JetBrains Mono', monospace;">
-                                {{ $u->created_at->format('d M Y') }}
+                                {{ $u->created_at->translatedFormat('d M Y') }}
                             </td>
                             <td>
                                 <div class="actions-cell">
@@ -116,7 +116,7 @@
                                 <span class="badge badge-gold">admin</span>
                             </td>
                             <td style="font-family:'JetBrains Mono', monospace; font-size:11px;">
-                                {{ $u->created_at->format('d M Y') }}
+                                {{ $u->created_at->translatedFormat('d M Y') }}
                             </td>
                             <td>
                                 <div class="actions-cell">

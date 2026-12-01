@@ -8,7 +8,7 @@ class ActualiteController extends Controller
 {
     public function index(Request $request)
 {
-    $query = Actualite::query();
+    $query = Actualite::where('publiee', true);
 
     if ($request->filled('categorie')) {
         $query->where('categorie', $request->categorie);

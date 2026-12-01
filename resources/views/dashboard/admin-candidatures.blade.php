@@ -71,7 +71,7 @@
                             {{ $c->nationalite ?? '—' }}
                         </p>
                         <p style="font-size:10px; color:var(--text-muted); font-family:'JetBrains Mono', monospace;">
-                            {{ $c->created_at->format('d M Y') }}
+                            {{ $c->created_at->translatedFormat('d M Y') }}
                         </p>
                     </td>
                     <td class="td-wrap">

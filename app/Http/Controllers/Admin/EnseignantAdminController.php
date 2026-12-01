@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\Directeur;
 use App\Http\Controllers\Controller;
 use App\Helpers\Logger;
 use App\Models\Enseignant;
@@ -14,7 +15,10 @@ class EnseignantAdminController extends Controller
 {
     public function index()
     {
-        $enseignants = Enseignant::with(['user', 'mention', 'specialites', 'publications'])->orderBy('nom')->get();
+        $enseignants = Directeur::enTete(
+            Enseignant::with(['user', 'mention', 'specialites', 'publications'])->orderBy('nom')->get(),
+            fn ($e) => "{$e->nom} {$e->prenom}"
+        );
         $specialites = Specialite::with('mention')->orderBy('nom')->get();
         $mentions    = Mention::orderBy('nom')->get();
         return view('dashboard.admin-enseignants', compact('enseignants', 'specialites', 'mentions'));
@@ -83,7 +87,10 @@ class EnseignantAdminController extends Controller
     public function edit($id)
     {
         $enseignant  = Enseignant::with(['user', 'mention', 'specialites', 'publications'])->findOrFail($id);
-        $enseignants = Enseignant::with(['user', 'mention', 'specialites', 'publications'])->orderBy('nom')->get();
+        $enseignants = Directeur::enTete(
+            Enseignant::with(['user', 'mention', 'specialites', 'publications'])->orderBy('nom')->get(),
+            fn ($e) => "{$e->nom} {$e->prenom}"
+        );
         $specialites = Specialite::with('mention')->orderBy('nom')->get();
         $mentions    = Mention::orderBy('nom')->get();
         return view('dashboard.admin-enseignants', compact('enseignants', 'enseignant', 'specialites', 'mentions'));

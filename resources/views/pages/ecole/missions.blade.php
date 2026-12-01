@@ -44,13 +44,13 @@
                 <p class="text-[10px] font-semibold tracking-widest uppercase text-[#C99000] mb-6">Objectifs stratégiques</p>
                 <ul class="space-y-4">
                     @foreach([
-                        'Accroître le nombre de thèses soutenues chaque année',
-                        'Renforcer la qualité et la proximité de l\'encadrement doctoral',
+                        'Augmenter les statistiques des thèses annuellement soutenues',
+                        'Renforcer la qualité de la formation doctorale et la proximité des doctorants',
                         'Développer des partenariats de cotutelle internationale',
-                        'Améliorer l\'insertion professionnelle des docteurs',
-                        'Augmenter la visibilité des publications scientifiques',
-                        'Soutenir la mobilité des doctorants à l\'international',
-                        'Promouvoir l\'intégrité et l\'éthique dans la recherche',
+                        'Améliorer l\'insertion professionnelle des docteurs formés',
+                        'Promouvoir la visibilité des publications et des revues scientifiques',
+                        'Soutenir la mobilité des doctorants et des docteurs à l\'international',
+                        'Promouvoir l\'intégrité et l\'éthique dans la recherche en Sciences Économiques et de Gestion',
                     ] as $obj)
                     <li class="flex gap-4 text-sm text-gray-600">
                         <span class="w-1.5 h-1.5 bg-[#F5B400] rounded-full mt-2 flex-shrink-0"></span>

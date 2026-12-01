@@ -61,12 +61,12 @@
     {{-- Bourse principale --}}
     @php $premiere = $bourses->first(); @endphp
     <a href="{{ route('cooperation.bourse', $premiere->id) }}"
-       class="group block mb-10 overflow-hidden border border-gray-200 hover:border-[#0B6E33] transition-colors duration-300 bourse-item"
+       class="group carte-survol block mb-10 overflow-hidden bourse-item"
        data-type="{{ $premiere->type }}">
         <div class="grid grid-cols-1 lg:grid-cols-2">
             <div class="overflow-hidden h-72 lg:h-auto relative">
                 <img src="{{ $premiere->image_url }}" alt="{{ $premiere->titre }}"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                     class="w-full h-full object-cover carte-image"
                      style="min-height:280px;">
                 <div class="absolute inset-0"
                      style="background:linear-gradient(to right, rgba(6,66,30,0.5), transparent);"></div>
@@ -107,7 +107,7 @@
                         <p style="font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
                                   color:#CE1126; margin-bottom:3px;">Date limite</p>
                         <p style="font-size:14px; font-weight:600; color:{{ $premiere->isExpired() ? '#ef4444' : '#0B6E33' }};">
-                            {{ $premiere->date_limite->format('d M Y') }}
+                            {{ $premiere->date_limite->translatedFormat('d M Y') }}
                             @if(!$premiere->isExpired() && $premiere->days_left <= 30)
                             <span style="font-size:11px; color:#F5B400;"> ({{ $premiere->days_left }}j)</span>
                             @endif
@@ -142,18 +142,16 @@
     </a>
 
     {{-- Grille des autres bourses --}}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200" id="bourses-grid">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="bourses-grid">
         @foreach($bourses->skip(1) as $b)
         <a href="{{ route('cooperation.bourse', $b->id) }}"
-           class="group bg-white block bourse-item"
+           class="group carte-survol block overflow-hidden bourse-item"
            data-type="{{ $b->type }}">
 
             <div class="overflow-hidden h-52 relative">
                 <img src="{{ $b->image_url }}" alt="{{ $b->titre }}"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600"
-                     style="filter:brightness(0.6);">
-                <div class="absolute inset-0"
-                     style="background:linear-gradient(to top, rgba(6,66,30,0.7), transparent);"></div>
+                     class="w-full h-full object-cover carte-image">
+                <div class="carte-voile absolute inset-0"></div>
                 <div class="absolute top-4 left-4">
                     <span style="background:rgba(0,0,0,0.4); color:#F5B400; font-size:11px; font-weight:700;
                                  letter-spacing:0.12em; text-transform:uppercase; padding:3px 10px;
@@ -201,7 +199,7 @@
                             border-top:1px solid #f1f5f9; font-size:11px;">
                     @if($b->date_limite)
                     <span style="color:{{ $b->isExpired() ? '#ef4444' : '#1A1A1A' }};">
-                        {{ $b->date_limite->format('d M Y') }}
+                        {{ $b->date_limite->translatedFormat('d M Y') }}
                     </span>
                     @endif
                     <span style="color:#C99000; font-weight:700; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">

@@ -79,7 +79,7 @@ class EnseignantSeeder extends Seeder
             ['nom' => 'BATIONO',       'prenom' => 'Robert',             'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Gestion', 'etablissement' => 'Université Thomas Sankara',           'pays' => 'Burkina Faso'],
             ['nom' => 'SEDO',          'prenom' => 'Sènana Kodjovi W',   'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Gestion', 'etablissement' => 'Université de Kara',                  'pays' => 'Togo'],
             ['nom' => 'KOUEVI',        'prenom' => 'Tsotso',             'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Gestion', 'etablissement' => 'Université de Lomé',                  'pays' => 'Togo'],
-            ['nom' => 'GNOUFOUGOU',    'prenom' => 'Doman',              'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Économie','etablissement' => 'Université de Kara',                  'pays' => 'Lomé'],
+            ['nom' => 'GNOUFOUGOU',    'prenom' => 'Doman',              'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Économie','etablissement' => 'Université de Kara',                  'pays' => 'Togo'],
             ['nom' => 'COMBARY',       'prenom' => 'Omer',               'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Économie','etablissement' => 'Université Thomas Sankara',           'pays' => 'Burkina Faso'],
             ['nom' => 'PILO',          'prenom' => 'Mikémina',           'grade' => 'Maître de Conférences Agrégé', 'specialite' => 'Économie','etablissement' => 'Université de Kara',                  'pays' => 'Togo'],
         ];
@@ -93,25 +93,31 @@ class EnseignantSeeder extends Seeder
 
         foreach ($groupes as $mentionNom => $rows) {
             foreach ($rows as $data) {
-                Enseignant::create(array_merge($data, [
-                    'est_directeur_these' => true,
-                    'option'              => $mentionNom,
-                    'mention_id'          => $mentionIds[$mentionNom] ?? null,
-                    'provenance'          => 'national',
-                ]));
+                Enseignant::firstOrCreate(
+                    ['nom' => $data['nom'], 'prenom' => $data['prenom']],
+                    array_merge($data, [
+                        'est_directeur_these' => true,
+                        'option'              => $mentionNom,
+                        'mention_id'          => $mentionIds[$mentionNom] ?? null,
+                        'provenance'          => 'national',
+                    ])
+                );
             }
         }
 
         foreach ($etrangers as $data) {
-            Enseignant::create(array_merge($data, [
-                'est_directeur_these' => true,
-                'option'              => $data['specialite'],
-                'mention_id'          => $mentionIds[$data['specialite']] ?? null,
-                'provenance'          => 'international',
-            ]));
+            Enseignant::firstOrCreate(
+                ['nom' => $data['nom'], 'prenom' => $data['prenom']],
+                array_merge($data, [
+                    'est_directeur_these' => true,
+                    'option'              => $data['specialite'],
+                    'mention_id'          => $mentionIds[$data['specialite']] ?? null,
+                    'provenance'          => 'international',
+                ])
+            );
         }
 
-        $this->command->info('58 enseignants-chercheurs créés avec succès.');
+        $this->command?->info('58 enseignants-chercheurs créés avec succès.');
     }
 }
 

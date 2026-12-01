@@ -69,7 +69,7 @@
                     '#0B6E33',
                 ],
             ] as [$num, $titre, $desc, $couleur])
-            <div class="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-md transition" style="border-top:4px solid {{ $couleur }};">
+            <div class="carte-survol p-8" style="border-top:4px solid {{ $couleur }};">
                 <p class="garamond text-4xl font-light leading-none mb-5" style="color:{{ $couleur }};opacity:0.35;">
                     {{ $num }}
                 </p>

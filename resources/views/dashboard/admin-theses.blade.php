@@ -62,13 +62,13 @@
                             {{ $t->titre }}
                         </p>
                         <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:10px; color:#1A1A1A;">
-                            <span>Doctorant — {{ $t->doctorant?->prenom }} {{ $t->doctorant?->nom }}</span>
-                            <span>Directeur — {{ $t->directeur?->prenom }} {{ $t->directeur?->nom }}</span>
+                            <span>Auteur — {{ $t->nom_auteur ?? 'non renseigné' }}</span>
+                            <span>Directeur — {{ $t->nom_directeur ?? 'non renseigné' }}</span>
                             @if($t->date_debut)
-                            <span>Début — {{ $t->date_debut->format('M Y') }}</span>
+                            <span>Début — {{ $t->date_debut->translatedFormat('M Y') }}</span>
                             @endif
                             @if($t->date_soutenance)
-                            <span>Soutenance — {{ $t->date_soutenance->format('d M Y') }}</span>
+                            <span>Soutenance — {{ $t->date_soutenance->translatedFormat('d M Y') }}</span>
                             @endif
                         </div>
                     </div>
@@ -91,10 +91,15 @@
                             <label class="form-label">Titre de la thèse</label>
                             <textarea name="titre" class="form-input form-textarea" style="min-height:70px;" required>{{ $t->titre }}</textarea>
                         </div>
+                        <div class="form-group">
+                            <label class="form-label">Auteur (si le doctorant n'est pas dans la liste)</label>
+                            <input type="text" name="auteur" value="{{ $t->auteur }}" class="form-input" maxlength="255">
+                        </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
                             <div class="form-group">
                                 <label class="form-label">Doctorant</label>
                                 <select name="doctorant_id" class="form-input form-select">
+                                    <option value="">— Aucun —</option>
                                     @foreach($doctorants as $d)
                                     <option value="{{ $d->id }}" {{ $t->doctorant_id == $d->id ? 'selected' : '' }}>
                                         {{ $d->prenom }} {{ $d->nom }}
@@ -105,6 +110,7 @@
                             <div class="form-group">
                                 <label class="form-label">Directeur de thèse</label>
                                 <select name="directeur_id" class="form-input form-select">
+                                    <option value="">— Aucun —</option>
                                     @foreach($directeurs as $d)
                                     <option value="{{ $d->id }}" {{ $t->directeur_id == $d->id ? 'selected' : '' }}>
                                         {{ $d->prenom }} {{ $d->nom }}
@@ -184,8 +190,12 @@
                               placeholder="Titre complet ou provisoire de la thèse..."></textarea>
                 </div>
                 <div class="form-group">
+                    <label class="form-label">Auteur (si le doctorant n'est pas dans la liste)</label>
+                    <input type="text" name="auteur" class="form-input" maxlength="255">
+                </div>
+                <div class="form-group">
                     <label class="form-label">Doctorant</label>
-                    <select name="doctorant_id" class="form-input form-select" required>
+                    <select name="doctorant_id" class="form-input form-select">
                         <option value="">-- Sélectionner un doctorant --</option>
                         @foreach($doctorants as $d)
                         <option value="{{ $d->id }}">{{ $d->prenom }} {{ $d->nom }}</option>

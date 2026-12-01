@@ -8,7 +8,7 @@
     <div class="page-label">Bienvenue</div>
     <h1 class="page-title">Bonjour, {{ auth()->user()->name }}</h1>
     <p class="page-desc">
-        Voici un aperçu des activités de l'École Doctorale — {{ now()->format('l d M Y') }}
+        Voici un aperçu des activités de l'École Doctorale — {{ now()->translatedFormat('l d M Y') }}
     </p>
 </div>
 

@@ -59,7 +59,7 @@
                             {{ Str::limit($b->description, 80) }}
                         </p>
                         <p style="font-size:10px; color:var(--text-muted); font-family:'JetBrains Mono',monospace; margin-top:4px;">
-                            Limite — {{ $b->date_limite?->format('d M Y') }}
+                            Limite — {{ $b->date_limite?->translatedFormat('d M Y') }}
                             @if($b->montant) | {{ number_format($b->montant, 0, ',', ' ') }} FCFA @endif
                             @if($b->duree) | {{ $b->duree }} @endif
                         </p>

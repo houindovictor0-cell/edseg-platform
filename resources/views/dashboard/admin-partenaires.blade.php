@@ -188,11 +188,6 @@
                           placeholder="Nature et objectifs du partenariat..."></textarea>
             </div>
             <div class="form-group">
-                <label class="form-label">Détails de l'accord</label>
-                <textarea name="accord" class="form-input form-textarea"
-                          placeholder="Contenu détaillé de l'accord, engagements mutuels, activités prévues..."></textarea>
-            </div>
-            <div class="form-group">
                 <label class="form-label">Domaines de coopération</label>
                 <input type="text" name="domaines_cooperation" class="form-input"
                        placeholder="Ex: Cotutelle, Échanges d'étudiants, Recherche conjointe">

@@ -10,7 +10,7 @@ class RoleSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = Role::create(['name' => 'admin']);
+        $admin = Role::findOrCreate('admin');
 
         $permissionsAdmin = [
             'gerer-utilisateurs',
@@ -23,7 +23,7 @@ class RoleSeeder extends Seeder
         ];
 
         foreach ($permissionsAdmin as $perm) {
-            Permission::create(['name' => $perm]);
+            Permission::findOrCreate($perm);
         }
 
         $admin->givePermissionTo(Permission::all());

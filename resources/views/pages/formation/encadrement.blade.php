@@ -52,7 +52,7 @@
         @if($directeurs->count())
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             @foreach($directeurs as $d)
-            <div class="flex gap-4 p-6 bg-white border border-gray-200 rounded-lg hover:border-[#0B6E33] hover:shadow-md transition">
+            <div class="carte-survol flex gap-4 p-6">
                 <div class="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 bg-gray-100">
                     <img src="{{ $d->photo ? asset('storage/' . $d->photo) : asset('images/avatar.png') }}"
                          alt="{{ $d->nom }}" class="w-full h-full object-cover">

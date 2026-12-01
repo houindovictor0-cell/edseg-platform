@@ -18,15 +18,17 @@ image="/images/slide.jpg"
     </h2>
     <div class="space-y-3 text-sm text-[#1A1A1A]">
         @foreach([
-            ['Diplôme requis', 'Être titulaire d\'un Diplôme d\'Études Approfondies (DEA) ou d\'un Master recherche en Économie ou en Gestion.'],
-            ['Moyenne requise', 'Avoir obtenu une moyenne d\'au moins 14/20 en Master.'],
-            ['Aptitude au cours préparatoire', 'Être apte à suivre un an de cours préparatoire au doctorat.'],
-            ['Réussite du test', 'Réussir le test de fin de cours préparatoire pour être définitivement admis au doctorat.'],
+            ['Diplôme requis', 'Être titulaire d\'un Master obtenu en Sciences Économiques et de Gestion.'],
+            ['Moyenne requise et réussite au test', 'Obtenir une moyenne de 14/20 pour le diplôme requis.'],
+            ['Aptitude au cours préparatoire', null],
+            ['Formation doctorale proprement dite', 'À l\'issue des évaluations des cours préparatoires débute la formation doctorale proprement dite.'],
         ] as [$titre, $desc])
         <div class="flex gap-4 p-4 border-l-4 border-[#0B6E33] bg-gray-50">
             <div>
                 <p class="font-semibold text-[#0B6E33] mb-1">{{ $titre }}</p>
+                @if($desc)
                 <p class="leading-relaxed text-[#1A1A1A]">{{ $desc }}</p>
+                @endif
             </div>
         </div>
         @endforeach

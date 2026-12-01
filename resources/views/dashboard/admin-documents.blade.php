@@ -1,17 +1,29 @@
 @extends('layouts.dashboard')
-@section('title', 'Documents & Résultats')
-@section('breadcrumb', 'Documents & Résultats')
+@section('title', $rubriqueTextes ? 'Textes & Arrêtés' : 'Documents & Résultats')
+@section('breadcrumb', $rubriqueTextes ? 'Textes & Arrêtés' : 'Documents & Résultats')
 
 @section('content')
 
 <div class="page-header">
     <div class="page-label">Communication</div>
-    <h1 class="page-title">Documents & Résultats</h1>
-    <p class="page-desc">Publiez les documents téléchargeables du site, dont les résultats de présélection, de test et annuels.</p>
+    <h1 class="page-title">{{ $rubriqueTextes ? 'Textes & Arrêtés' : 'Documents & Résultats' }}</h1>
+    <p class="page-desc">
+        {{ $rubriqueTextes
+            ? 'Chargez les PDF des textes et arrêtés de l\'École : ils sont publiés sur la page « Textes et Arrêtés » du site.'
+            : 'Publiez les documents téléchargeables du site, dont les résultats de présélection, de test et annuels.' }}
+    </p>
 </div>
 
 @if(session('success'))
 <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+
+@if($errors->any())
+<div class="alert alert-error">
+    @foreach($errors->all() as $erreur)
+    <p>{{ $erreur }}</p>
+    @endforeach
+</div>
 @endif
 
 <div class="grid-sidebar">
@@ -33,7 +45,7 @@
                                 {{ \App\Models\Document::labelTypeResultat($doc->type_resultat) }}
                             </span>
                         @else
-                            <span class="badge badge-gray">{{ ucfirst($doc->categorie) }}</span>
+                            <span class="badge badge-gray">{{ $doc->categorie === 'arrete' ? 'Arrêté' : ucfirst($doc->categorie) }}</span>
                         @endif
                         @if($doc->annee)
                             <span class="badge" style="background:rgba(11,110,51,0.1); color:#0B6E33;">{{ $doc->annee }}</span>
@@ -74,13 +86,13 @@
                 {{ isset($document) ? 'Modifier le document' : 'Nouveau document' }}
             </span>
             @if(isset($document))
-            <a href="{{ route('admin.documents') }}" class="btn btn-sm btn-outline">Annuler</a>
+            <a href="{{ route('admin.documents', $rubriqueTextes ? ['rubrique' => 'textes'] : []) }}" class="btn btn-sm btn-outline">Annuler</a>
             @endif
         </div>
         <div class="card-body">
 
             <form action="{{ isset($document) ? route('admin.documents.update', $document->id) : route('admin.documents.store') }}"
-                  method="POST" enctype="multipart/form-data" x-data="{ categorie: '{{ old('categorie', $document->categorie ?? 'resultat') }}' }">
+                  method="POST" enctype="multipart/form-data" x-data="{ categorie: '{{ old('categorie', $document->categorie ?? ($rubriqueTextes ? 'arrete' : 'resultat')) }}' }">
                 @csrf
                 @if(isset($document)) @method('PUT') @endif
 
@@ -89,22 +101,27 @@
                     <input type="text" name="titre"
                            value="{{ old('titre', $document->titre ?? '') }}"
                            class="form-input" required
-                           placeholder="Ex: Résultats de présélection 2026">
+                           placeholder="{{ $rubriqueTextes ? 'Ex: Arrêté n°… portant organisation de l\'École Doctorale' : 'Ex: Résultats de présélection 2026' }}">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Catégorie <span style="color:#CE1126;">*</span></label>
                     <select name="categorie" class="form-input" required x-model="categorie">
+                        @if($rubriqueTextes)
+                        <option value="arrete" {{ old('categorie', $document->categorie ?? 'arrete') === 'arrete' ? 'selected' : '' }}>Arrêté</option>
+                        <option value="texte" {{ old('categorie', $document->categorie ?? '') === 'texte' ? 'selected' : '' }}>Texte</option>
+                        @else
                         <option value="resultat" {{ old('categorie', $document->categorie ?? 'resultat') === 'resultat' ? 'selected' : '' }}>Résultat</option>
                         <option value="formulaire" {{ old('categorie', $document->categorie ?? '') === 'formulaire' ? 'selected' : '' }}>Formulaire</option>
                         <option value="guide" {{ old('categorie', $document->categorie ?? '') === 'guide' ? 'selected' : '' }}>Guide</option>
                         <option value="charte" {{ old('categorie', $document->categorie ?? '') === 'charte' ? 'selected' : '' }}>Charte</option>
                         <option value="rapport" {{ old('categorie', $document->categorie ?? '') === 'rapport' ? 'selected' : '' }}>Rapport</option>
                         <option value="autre" {{ old('categorie', $document->categorie ?? '') === 'autre' ? 'selected' : '' }}>Autre</option>
+                        @endif
                     </select>
                 </div>
 
-                <div class="form-group" x-show="categorie === 'resultat'">
+                <div class="form-group" x-show="categorie === 'resultat'" @if($rubriqueTextes) style="display:none;" @endif>
                     <label class="form-label">Type de résultat <span style="color:#CE1126;">*</span></label>
                     <select name="type_resultat" class="form-input">
                         <option value="preselection" {{ old('type_resultat', $document->type_resultat ?? '') === 'preselection' ? 'selected' : '' }}>
@@ -141,7 +158,7 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        Fichier PDF {{ isset($document) ? '(laisser vide pour conserver l\'actuel)' : '' }}
+                        Fichier PDF (10 Mo maximum) {{ isset($document) ? '— laisser vide pour conserver l\'actuel' : '' }}
                         @if(!isset($document))<span style="color:#CE1126;">*</span>@endif
                     </label>
                     <input type="file" name="fichier" accept="application/pdf" class="form-input"
@@ -149,6 +166,9 @@
                            style="padding:8px 14px; cursor:pointer;">
                 </div>
 
+                @if($rubriqueTextes)
+                <input type="hidden" name="acces" value="public">
+                @else
                 <div class="form-group">
                     <label class="form-label">Accès <span style="color:#CE1126;">*</span></label>
                     <select name="acces" class="form-input" required>
@@ -156,6 +176,7 @@
                         <option value="membres" {{ old('acces', $document->acces ?? '') === 'membres' ? 'selected' : '' }}>Membres uniquement</option>
                     </select>
                 </div>
+                @endif
 
                 <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">
                     {{ isset($document) ? 'Enregistrer les modifications' : 'Publier le document' }}

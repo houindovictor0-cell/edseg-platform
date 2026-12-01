@@ -9,9 +9,9 @@ use App\Models\Enseignant;
 
 class TheseSeeder extends Seeder
 {
-    public function run(): void
+    public static function donnees(): array
     {
-        $theses = [
+        return [
 
             // ── 2012 ─────────────────────────────────────────────────────
             ['nom' => 'AVOCE VIAGANOU', 'prenom' => 'Fanougbo',       'titre' => 'Coût sanitaire de la pollution atmosphérique dans la ville de Cotonou au Bénin',                                       'directeur' => 'ACCLASSATO HOUENSOU Dénis', 'annee' => 2012],
@@ -133,26 +133,33 @@ class TheseSeeder extends Seeder
             ['nom' => 'FONGNIKIN',      'prenom' => 'José Prudence',     'titre' => 'Facteurs socio-économiques transitions énergétiques et gouvernance dans la lutte contre les gaz à effet de serre', 'directeur' => 'LANHA Magloire', 'annee' => 2025],
             ['nom' => 'LOGOZO',         'prenom' => 'Christian Duhamel', 'titre' => 'Changement climatique et dynamisme économique des territoires au Bénin',                                        'directeur' => 'ACCLASSATO HOUENSOU Denis et ACACHA Hortensia', 'annee' => 2025],
         ];
+    }
+
+    public function run(): void
+    {
+        $theses = self::donnees();
 
         foreach ($theses as $data) {
             // Cherche le directeur dans les enseignants
             $nomDirecteur = explode(' ', $data['directeur'])[0];
             $directeur    = Enseignant::where('nom', 'LIKE', '%' . $nomDirecteur . '%')->first();
 
-            These::create([
-                'titre'           => $data['titre'],
+            These::firstOrCreate([
+                'titre' => $data['titre'],
+                'auteur' => \App\Services\CorrectionTheses::nomComplet($data),
+            ], [
                 'statut'          => 'soutenue',
                 'publiee'         => true,
                 'date_soutenance' => \Carbon\Carbon::create($data['annee'], 6, 30),
                 'directeur_id'    => $directeur?->id,
                 'jury'            => 'Dir. : ' . $data['directeur'],
-                'mot_cles'        => 'économie, Bénin, UEMOA, développement',
+                'mot_cles'        => null,
                 'resume'          => null,
                 'doctorant_id'    => null,
             ]);
         }
 
-        $this->command->info(count($theses) . ' thèses soutenues créées avec succès.');
+        $this->command?->info(count($theses) . ' thèses soutenues créées avec succès.');
     }
 }
 

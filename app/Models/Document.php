@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Document extends Model
 {
+    /** Catégories affichées sur la page publique « Textes et Arrêtés ». */
+    public const CATEGORIES_TEXTES = ['arrete', 'texte'];
+
+    public function estUnTexteOfficiel(): bool
+    {
+        return in_array($this->categorie, self::CATEGORIES_TEXTES, true);
+    }
+
     protected $fillable = [
         'titre', 'description', 'fichier',
         'categorie', 'type_resultat', 'annee',
@@ -18,7 +26,7 @@ class Document extends Model
         return asset('storage/' . $this->fichier);
     }
 
-    public static function labelTypeResultat(string $type): string
+    public static function labelTypeResultat(?string $type): string
     {
         return match ($type) {
             'preselection' => 'Résultats de présélection',

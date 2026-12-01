@@ -43,12 +43,12 @@
     @php $prochain = $seminaires->where('statut','a_venir')->first(); @endphp
     @if($prochain)
     <a href="{{ route('formation.seminaire', $prochain->id) }}"
-       class="group block mb-12 overflow-hidden border border-gray-200 hover:border-[#0B6E33] transition-colors duration-300">
+       class="group carte-survol block mb-12 overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-2">
             <div class="overflow-hidden h-72 lg:h-auto relative">
                 <img src="{{ $prochain->affiche_url }}"
                      alt="{{ $prochain->titre }}"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                     class="w-full h-full object-cover carte-image"
                      style="min-height:280px;">
                 <div class="absolute inset-0" style="background:linear-gradient(to right,rgba(6,66,30,0.5),transparent);"></div>
                 <div class="absolute top-6 left-6">
@@ -61,7 +61,7 @@
             <div class="p-12 lg:p-16 flex flex-col justify-center bg-white">
                 <p style="font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
                           color:#CE1126;margin-bottom:12px;">
-                    {{ $prochain->date?->format('d M Y') }} — {{ $prochain->heure_debut_lisible }}
+                    {{ $prochain->date?->translatedFormat('d M Y') }} — {{ $prochain->heure_debut_lisible }}
                 </p>
                 <h3 class="garamond text-3xl font-medium text-[#0B6E33] leading-snug mb-4
                            group-hover:text-[#128A46] transition-colors">
@@ -89,17 +89,16 @@
     <div class="space-y-px bg-gray-200">
         @foreach($seminaires->where('id', '!=', $prochain?->id ?? 0) as $s)
         <a href="{{ route('formation.seminaire', $s->id) }}"
-           class="group bg-white block border-l-2 border-transparent hover:border-l-[#0B6E33] hover:bg-[#0B6E33]/4 transition-all duration-300">
+           class="group ligne-survol bg-white block">
             <div class="grid grid-cols-1 md:grid-cols-12 items-center">
                 <div class="md:col-span-2 overflow-hidden h-28">
                     <img src="{{ $s->affiche_url }}" alt="{{ $s->titre }}"
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                         style="filter:brightness(0.7);">
+                         class="w-full h-full object-cover">
                 </div>
                 <div class="md:col-span-2 px-8 py-6 border-r border-gray-100">
                     <p style="font-size:9px;letter-spacing:0.15em;
                               text-transform:uppercase;color:#CE1126;margin-bottom:4px;">
-                        {{ $s->date?->format('d M Y') }}
+                        {{ $s->date?->translatedFormat('d M Y') }}
                     </p>
                     <p style="font-size:11px;color:#1A1A1A;">
                         {{ $s->heure_debut_lisible }}

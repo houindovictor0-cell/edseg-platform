@@ -157,12 +157,12 @@
                     </li>
                     <li class="flex justify-between border-b border-gray-100 pb-3">
                         <span class="text-gray-500">Créée le</span>
-                        <span class="font-medium text-gray-600">{{ $actualite->created_at->format('d M Y') }}</span>
+                        <span class="font-medium text-gray-600">{{ $actualite->created_at->translatedFormat('d M Y') }}</span>
                     </li>
                     <li class="flex justify-between border-b border-gray-100 pb-3">
                         <span class="text-gray-500">Publiée le</span>
                         <span class="font-medium text-gray-600">
-                            {{ $actualite->date_publication?->format('d M Y') ?? '—' }}
+                            {{ $actualite->date_publication?->translatedFormat('d M Y') ?? '—' }}
                         </span>
                     </li>
                     <li class="flex justify-between">

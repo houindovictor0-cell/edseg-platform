@@ -34,8 +34,17 @@ class ContenuOfficielTest extends TestCase
     {
         $this->get(route('admission.conditions'))
             ->assertOk()
-            ->assertSee('DEA')
-            ->assertSee('Master recherche')
+            ->assertSeeInOrder([
+                'Diplôme requis',
+                'Master obtenu en Sciences Économiques et de Gestion.',
+                'Moyenne requise et réussite au test',
+                'Obtenir une moyenne de 14/20 pour le diplôme requis.',
+                'Aptitude au cours préparatoire',
+                'Formation doctorale proprement dite',
+                'des évaluations des cours préparatoires débute la formation doctorale proprement dite.',
+            ])
+            ->assertDontSee('suivre un an de cours préparatoire')
+            ->assertDontSee('pour être définitivement admis')
             ->assertSee('Certificat de nationalité')
             ->assertSee('Photocopie légalisée de l\'acte de naissance')
             ->assertSee('HAPPY SCIENCE')
@@ -57,10 +66,32 @@ class ContenuOfficielTest extends TestCase
     {
         $this->get(route('ecole.organisation'))
             ->assertOk()
-            ->assertSee('/images/organigramme-ed-seg.png', false)
+            ->assertSee('/images/organigramme-ed-seg-v2.png', false)
             ->assertSee('postes à pourvoir');
 
-        $this->assertFileExists(public_path('images/organigramme-ed-seg.png'));
+        $this->assertFileExists(public_path('images/organigramme-ed-seg-v2.png'));
+    }
+
+    public function test_l_organisation_liste_les_postes_et_organes_sans_description(): void
+    {
+        $this->get(route('ecole.organisation'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Directeur',
+                'Directeur-Adjoint',
+                'Secrétaire Administratif',
+                'Comptable',
+                'Comptable des Matières et Services Généraux',
+                'Coordination Recherche en Sciences Économiques',
+                'Coordination Recherche en Sciences de Gestion',
+                'Comité de Direction',
+                'Comité Pédagogique',
+                'Comité Scientifique',
+            ])
+            ->assertDontSee('Responsable scientifique et administratif')
+            ->assertDontSee('Gestion financière et budgétaire')
+            ->assertDontSee('Organe de concertation et de délibération')
+            ->assertDontSee('Chargé de la coordination des activités scientifiques');
     }
 
     public function test_aucune_vue_ne_contient_l_email_ou_le_domaine_inventes(): void
@@ -74,6 +105,41 @@ class ContenuOfficielTest extends TestCase
             $contenu = file_get_contents($fichier->getPathname());
             $this->assertStringNotContainsString('edseg-uac.bj', $contenu, $fichier->getPathname());
         }
+    }
+
+    public function test_la_presentation_indique_2008_et_la_nouvelle_phrase_d_accroche(): void
+    {
+        $this->get(route('ecole.presentation'))
+            ->assertOk()
+            ->assertSee('Depuis 2008')
+            ->assertSee('Former les chercheurs de haut niveau tout en garantissant leur niveau intellectuel')
+            ->assertDontSee('Depuis 2006');
+    }
+
+    public function test_l_accueil_affiche_deux_photos_et_un_seul_texte_dans_le_carrousel(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(2, substr_count($html, 'class="hero-slide '));
+        $this->assertSame(2, substr_count($html, 'class="hero-dot '));
+        // Les textes superposés invisibles interceptaient les clics sur les boutons.
+        $this->assertSame(1, substr_count($html, 'class="hero-text '));
+        $this->assertStringContainsString('Former les chercheurs de demain', $html);
+    }
+
+    public function test_la_migration_corrige_l_annee_de_creation_sans_ecraser_le_reste(): void
+    {
+        DB::table('infos_ecole')->updateOrInsert(
+            ['cle' => 'presentation'],
+            ['valeur' => 'Texte ajouté par l\'admin. Depuis sa création en 2006, l\'école. Publication de 2006.', 'label' => 'Présentation', 'type' => 'textarea']
+        );
+
+        (require database_path('migrations/2026_11_25_100000_fix_school_creation_year.php'))->up();
+
+        $this->assertSame(
+            'Texte ajouté par l\'admin. Depuis sa création en 2008, l\'école. Publication de 2006.',
+            DB::table('infos_ecole')->where('cle', 'presentation')->value('valeur')
+        );
     }
 
     private function migrationBandeau(): void

@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Actualite;
 use App\Models\ChiffreCle;
+use App\Models\Document;
 use App\Models\Enseignant;
 use App\Models\Mention;
 use App\Models\Partenaire;
 use App\Models\PhotoEcole;
 use App\Models\Seminaire;
 use App\Models\Specialite;
+use App\Support\Directeur;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -105,7 +107,21 @@ class PageController extends Controller
             ->orderBy('nom')
             ->get();
 
+        $directeurs = Directeur::enTete($directeurs, fn ($e) => "{$e->nom} {$e->prenom}");
+
         return view('pages.formation.encadrement', compact('directeurs'));
+    }
+
+    public function textes()
+    {
+        $documents = Document::whereIn('categorie', Document::CATEGORIES_TEXTES)
+            ->where('acces', 'public')
+            ->orderByDesc('annee')
+            ->orderByDesc('created_at')
+            ->get()
+            ->groupBy('categorie');
+
+        return view('pages.textes.index', compact('documents'));
     }
 
     public function contact()

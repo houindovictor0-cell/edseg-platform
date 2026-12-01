@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="École Doctorale des Sciences Économiques et de Gestion — Université d'Abomey-Calavi">
     <title>@yield('title', 'ED-SEG — UAC')</title>
-    <link rel="stylesheet" href="{{ asset('css/enseignant-theses.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/enseignant-theses.css') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -100,6 +100,101 @@
     }
 }
 
+/* ── Texte courant justifié (pages publiques) ─────────────────────────
+   Titres, menu et boutons ne sont pas concernés. Les longs textes saisis
+   dans l'admin sont dans des blocs .leading-relaxed ou « line-height:1.9 ». */
+main p,
+main li,
+main .leading-relaxed,
+main div[style*="line-height:1.9"] {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 8 4 4; /* évite de couper les mots courts */
+}
+
+/* Les blocs volontairement centrés ou alignés à droite le restent */
+main .text-center p,
+main .text-center li,
+main .text-center .leading-relaxed,
+main p.text-center,
+main li.text-center,
+main .leading-relaxed.text-center,
+main [style*="text-align:center"] p,
+main [style*="text-align: center"] p,
+main p[style*="text-align:center"],
+main p[style*="text-align: center"] {
+    text-align: center;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+}
+
+main .text-right p,
+main p.text-right,
+main [style*="text-align:right"] p,
+main [style*="text-align: right"] p,
+main p[style*="text-align:right"],
+main p[style*="text-align: right"] {
+    text-align: right;
+}
+
+/* ── Survol des cartes : ombre légère, sans aplat de couleur ───────── */
+.carte-survol {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.carte-survol:hover,
+.carte-survol:focus-visible {
+    transform: translateY(-4px);
+    border-color: #d1d5db;
+    box-shadow: 0 16px 32px -12px rgba(16, 24, 40, .18), 0 4px 10px -6px rgba(16, 24, 40, .10);
+}
+.carte-survol .carte-image { transition: transform .6s ease; }
+.carte-survol:hover .carte-image { transform: scale(1.04); }
+.carte-voile { background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 60%); }
+
+/* Variante pour les listes empilées (pas de déplacement) */
+.ligne-survol { position: relative; transition: background-color .25s ease, box-shadow .25s ease; }
+.ligne-survol:hover,
+.ligne-survol:focus-visible {
+    z-index: 1;
+    background-color: #fafbfb;
+    box-shadow: inset 3px 0 0 #0B6E33, 0 10px 24px -12px rgba(16, 24, 40, .22);
+}
+
+.ligne-survol .ligne-lien { transition: color .25s ease; }
+.ligne-survol:hover .ligne-lien { color: #0B6E33 !important; }
+
+/* Cartes colorées ou sur fond sombre : même soulèvement, sans changer leur couleur */
+.carte-levee { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.carte-levee:hover,
+.carte-levee:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 32px -12px rgba(16, 24, 40, .28); }
+
+@media (prefers-reduced-motion: reduce) {
+    .carte-levee { transition: none; }
+    .carte-levee:hover, .carte-levee:focus-visible { transform: none; }
+}
+
+a.carte-survol:focus-visible,
+a.ligne-survol:focus-visible { outline: 2px solid #0B6E33; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .carte-survol, .carte-survol .carte-image, .ligne-survol { transition: none; }
+    .carte-survol:hover, .carte-survol:focus-visible,
+    .carte-survol:hover .carte-image { transform: none; }
+}
+
+/* Colonnes étroites (tuiles) : la justification y écarte trop les mots */
+main .texte-non-justifie p,
+main .texte-non-justifie li,
+main .texte-non-justifie .leading-relaxed {
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+}
 
     </style>
 </head>
@@ -317,7 +412,7 @@
                     <div class="flex-1 p-6 border-r border-gray-100">
                         <p class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#CE1126] mb-4">Production</p>
                         @foreach([
-                            ['Thèses soutenues', 'Bibliothèque numérique — 85 thèses', '/recherche/theses'],
+                            ['Thèses soutenues', 'Bibliothèque numérique des thèses', '/recherche/theses'],
                             ['Intégrité & Éthique', 'Charte et principes scientifiques', '/recherche/ethique'],
                         ] as [$titre, $desc, $url])
                         <a href="{{ $url }}" class="block py-3 border-b border-gray-50 group/item last:border-0">
@@ -365,6 +460,10 @@
             <a href="/actualites" class="px-4 py-4 text-[11px] font-medium tracking-widest uppercase text-white/60 hover:text-white border-b-2 border-transparent hover:border-[#F5B400] transition-all whitespace-nowrap">
                 Actualités
             </a>
+
+<a href="{{ route('textes.index') }}" class="px-4 py-4 text-[11px] font-medium tracking-widest uppercase text-white/60 hover:text-white border-b-2 border-transparent hover:border-[#F5B400] transition-all whitespace-nowrap">
+    Textes et Arrêtés
+</a>
 
 <a href="{{ route('contact') }}" class="px-4 py-4 text-[11px] font-medium tracking-widest uppercase text-white/60 hover:text-white border-b-2 border-transparent hover:border-[#F5B400] transition-all whitespace-nowrap">
     Contact
@@ -472,6 +571,8 @@
                 </div>
 
                 <a href="/actualites" class="flex items-center justify-between py-3.5 text-[11px] tracking-widests uppercase text-white/70 hover:text-white border-b border-white/10 transition">Actualités</a>
+
+                <a href="{{ route('textes.index') }}" class="flex items-center justify-between py-3.5 text-[11px] tracking-widests uppercase text-white/70 hover:text-white border-b border-white/10 transition">Textes et Arrêtés</a>
 
                 <a href="{{ route('contact') }}" class="flex items-center justify-between py-3.5 text-[11px] tracking-widests uppercase text-white/70 hover:text-white border-b border-white/10 transition">Contact</a>
 

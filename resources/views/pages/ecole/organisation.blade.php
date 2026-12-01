@@ -15,21 +15,12 @@
         Organisation et fonctionnement
     </h2>
 
-    <div class="max-w-3xl space-y-5 text-gray-600 text-[15px] leading-relaxed mb-16">
-        <p>
-            L'ED-SEG/UAC est dirigée par une équipe composée d'un Directeur, responsable scientifique et administratif, d'un Directeur-Adjoint, responsable pédagogique, d'un Secrétaire Administratif, et d'un comptable.
-        </p>
-        <p>
-            Elle est dotée de trois organes de fonctionnement : un Comité de Direction, organe de concertation et de délibération qui oriente l'équipe de direction par ses analyses et propositions ; un Comité Pédagogique, composé des membres du CODIR et de tous les coordonnateurs de programme ; et un Comité Scientifique chargé de la coordination des activités scientifiques.
-        </p>
-    </div>
-
     {{-- ORGANIGRAMME --}}
     <p class="text-sm font-semibold tracking-widest uppercase text-[#C99000] mb-6">Organigramme</p>
     <figure class="mb-16 border border-gray-200 bg-white p-2 sm:p-4">
-        <a href="/images/organigramme-ed-seg.png" target="_blank" rel="noopener">
-            <img src="/images/organigramme-ed-seg.png"
-                 alt="Organigramme de l'École Doctorale des Sciences Économiques et de Gestion : direction, coordonnateurs de Masters, secrétariat, services comptable, informatique, scolarité et documentation"
+        <a href="/images/organigramme-ed-seg-v2.png" target="_blank" rel="noopener">
+            <img src="/images/organigramme-ed-seg-v2.png"
+                 alt="Organigramme de l'École Doctorale des Sciences Économiques et de Gestion : direction, coordonnateurs de recherche en économie et en gestion, secrétariat, services comptables, informatique, scolarité et documentation"
                  class="w-full h-auto" loading="lazy">
         </a>
         <figcaption class="text-xs text-gray-500 mt-3 px-2">
@@ -41,14 +32,16 @@
     <p class="text-sm font-semibold tracking-widest uppercase text-[#C99000] mb-6">Équipe de direction</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
         @foreach([
-            ['Directeur', 'Responsable scientifique et administratif'],
-            ['Directeur-Adjoint', 'Responsable pédagogique'],
-            ['Secrétaire Administratif', 'Gestion administrative courante'],
-            ['Comptable', 'Gestion financière et budgétaire'],
-        ] as [$role, $desc])
+            'Directeur',
+            'Directeur-Adjoint',
+            'Secrétaire Administratif',
+            'Comptable',
+            'Comptable des Matières et Services Généraux',
+            'Coordination Recherche en Sciences Économiques',
+            'Coordination Recherche en Sciences de Gestion',
+        ] as $role)
         <div class="bg-white border border-gray-200 rounded-lg p-6 border-t-4 border-t-[#0B6E33]">
-            <h3 class="font-semibold text-[#0B6E33] text-sm mb-2">{{ $role }}</h3>
-            <p class="text-gray-500 text-xs leading-relaxed">{{ $desc }}</p>
+            <h3 class="font-semibold text-[#0B6E33] text-sm">{{ $role }}</h3>
         </div>
         @endforeach
     </div>
@@ -56,14 +49,9 @@
     {{-- ORGANES --}}
     <p class="text-sm font-semibold tracking-widest uppercase text-[#C99000] mb-6">Organes de fonctionnement</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        @foreach([
-            ['Comité de Direction', 'Organe de concertation et de délibération qui oriente l\'équipe de direction par ses analyses et propositions.'],
-            ['Comité Pédagogique', 'Composé des membres du CODIR et de tous les coordonnateurs de programme.'],
-            ['Comité Scientifique', 'Chargé de la coordination des activités scientifiques.'],
-        ] as [$organe, $desc])
+        @foreach(['Comité de Direction', 'Comité Pédagogique', 'Comité Scientifique'] as $organe)
         <div class="bg-[#F5F7FA] rounded-lg p-7">
-            <h3 class="font-semibold text-[#0B6E33] text-base mb-3">{{ $organe }}</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">{{ $desc }}</p>
+            <h3 class="font-semibold text-[#0B6E33] text-base">{{ $organe }}</h3>
         </div>
         @endforeach
     </div>
@@ -102,8 +90,6 @@
             <tbody>
                 @php
 
-$directeurEcole = 'HOUNKOU Cossi Emmanuel';
-
 if (!function_exists('rangGrade')) {
 function rangGrade(string $grade): int {
     if (str_contains($grade, 'Titulaire')) return 0;
@@ -114,10 +100,10 @@ function rangGrade(string $grade): int {
 }
 
 if (!function_exists('trierParDirecteurPuisGrade')) {
-function trierParDirecteurPuisGrade(array $liste, string $directeurEcole): array {
-    usort($liste, function ($a, $b) use ($directeurEcole) {
-        $aDirecteur = $a[0] === $directeurEcole;
-        $bDirecteur = $b[0] === $directeurEcole;
+function trierParDirecteurPuisGrade(array $liste, \App\Support\Directeur $directeur): array {
+    usort($liste, function ($a, $b) use ($directeur) {
+        $aDirecteur = $directeur->correspond($a[0]);
+        $bDirecteur = $directeur->correspond($b[0]);
         if ($aDirecteur !== $bDirecteur) {
             return $aDirecteur ? -1 : 1;
         }
@@ -190,7 +176,6 @@ function trierParDirecteurPuisGrade(array $liste, string $directeurEcole): array
                     ['GNOUFOUGOU Doman', 'Maître de Conférences Agrégé', 'Économie', 'Université de Kara', 'int', 'Togo'],
                     ['COMBARY Omer', 'Maître de Conférences Agrégé', 'Économie', 'Université Thomas Sankara', 'int', 'Burkina Faso'],
                     ['PILO Mikémina', 'Maître de Conférences Agrégé', 'Économie', 'Université de Kara', 'int', 'Togo'],
-                    ['TAHIROU YOUNOUSSI MEDA Adama', 'Maître de Conférences Agrégé', 'Économie', 'Université Daouda Hamani de Tahoua', 'int', 'Niger'],
                 ];
                 // Structure unifiée : [nom, grade, mention, spécialité, établissement, nationalité, filtre]
                 $tous = array_merge(
@@ -198,7 +183,7 @@ function trierParDirecteurPuisGrade(array $liste, string $directeurEcole): array
                     array_map(fn ($e) => [$e[0], $e[1], 'Gestion', $e[2], $e[3], 'Bénin', 'ges'], $gestion),
                     array_map(fn ($e) => [$e[0], $e[1], $e[2], null, $e[3], $e[5] ?? '—', 'int'], $etrangers),
                 );
-                $tous = trierParDirecteurPuisGrade($tous, $directeurEcole);
+                $tous = trierParDirecteurPuisGrade($tous, \App\Support\Directeur::actuel());
                 $n = 1;
                 @endphp
 

@@ -14,6 +14,14 @@
 <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
+@if($errors->any())
+<div class="alert alert-error">
+    @foreach($errors->all() as $erreur)
+    <p>{{ $erreur }}</p>
+    @endforeach
+</div>
+@endif
+
 <div class="grid-sidebar">
 
     <div class="card">
@@ -85,11 +93,15 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label">Description</label>
-                            <textarea name="description" class="form-input form-textarea">{{ $axe->description }}</textarea>
+                            <textarea name="description" class="form-input form-textarea" required>{{ $axe->description }}</textarea>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Mots-clés</label>
+                            <label class="form-label">Thématiques (mots-clés séparés par des virgules)</label>
                             <input type="text" name="mots_cles" value="{{ $axe->mots_cles }}" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ordre d'affichage</label>
+                            <input type="number" name="ordre" min="0" max="999" value="{{ $axe->ordre }}" class="form-input">
                         </div>
                         <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
                             <input type="checkbox" name="actif" value="1" {{ $axe->actif ? 'checked' : '' }} style="accent-color:var(--gold);">
@@ -131,9 +143,14 @@
                               placeholder="Description détaillée..."></textarea>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Mots-clés</label>
+                    <label class="form-label">Thématiques (mots-clés séparés par des virgules)</label>
                     <input type="text" name="mots_cles" class="form-input"
                            placeholder="finance, marchés, BCEAO...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ordre d'affichage</label>
+                    <input type="number" name="ordre" min="0" max="999" class="form-input"
+                           placeholder="Laisser vide pour placer à la fin">
                 </div>
                 <button type="submit" class="btn btn-gold">Ajouter l'axe</button>
             </form>

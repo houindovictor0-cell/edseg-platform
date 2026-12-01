@@ -90,6 +90,10 @@ Route::prefix('cooperation')->group(function () {
 Route::get('/actualites', [ActualiteController::class, 'index'])->name('actualites.index');
 Route::get('/actualites/{id}', [ActualiteController::class, 'show'])->name('actualites.show');
 // ─────────────────────────────────────────────────────────
+//  TEXTES ET ARRÊTÉS
+// ─────────────────────────────────────────────────────────
+Route::get('/textes-et-arretes', [PageController::class, 'textes'])->name('textes.index');
+// ─────────────────────────────────────────────────────────
 //  CONTACT
 // ─────────────────────────────────────────────────────────
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');

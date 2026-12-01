@@ -24,7 +24,7 @@ class SeminaireSeeder extends Seeder
         ];
 
         foreach ($seminaires as $data) {
-            Seminaire::create($data);
+            Seminaire::firstOrCreate(['titre' => $data['titre']], $data);
         }
 
         $this->command->info('Séminaires créés avec succès.');

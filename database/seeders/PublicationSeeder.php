@@ -53,7 +53,7 @@ class PublicationSeeder extends Seeder
         ];
 
         foreach ($publications as $pub) {
-            Publication::updateOrCreate(
+            Publication::firstOrCreate(
                 [
                     'enseignant_id'     => $hounkou->id,
                     'titre'             => $pub['titre'],

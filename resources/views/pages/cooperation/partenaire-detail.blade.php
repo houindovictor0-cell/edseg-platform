@@ -32,37 +32,19 @@
             </div>
             @endif
 
-            {{-- Accord --}}
-            @if($partenaire->accord)
-            <div>
-                <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
-                    <span style="font-size:11px;color:#C99000;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">02</span>
-                    <div style="flex:1;height:1px;background:#e5e7eb;"></div>
-                    <p style="font-size:14px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#C99000;">Contenu de l'accord</p>
-                </div>
-                <div style="background:#f8fafc;border-left:3px solid #0B6E33;padding:28px 32px;">
-                    <div style="font-size:15px;color:#1A1A1A;line-height:1.9;">
-                        {!! nl2br(e($partenaire->accord)) !!}
-                    </div>
-                </div>
-            </div>
-            @endif
-
             {{-- Domaines --}}
             @if($partenaire->domaines_cooperation)
             <div>
                 <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
-                    <span style="font-size:11px;color:#C99000;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">03</span>
+                    <span style="font-size:11px;color:#C99000;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">02</span>
                     <div style="flex:1;height:1px;background:#e5e7eb;"></div>
                     <p style="font-size:14px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#C99000;">Domaines de coopération</p>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:#e5e7eb;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
                     @foreach(array_filter(array_map('trim', explode(',', $partenaire->domaines_cooperation))) as $domaine)
-                    <div style="background:white;padding:20px;transition:background 0.3s;cursor:default;"
-                         onmouseover="this.style.background='#CE1126';this.querySelector('p').style.color='white';"
-                         onmouseout="this.style.background='white';this.querySelector('p').style.color='#1A1A1A';">
+                    <div class="carte-survol texte-non-justifie" style="padding:20px;">
                         <div style="width:24px;height:2px;background:#F5B400;margin-bottom:12px;"></div>
-                        <p style="font-size:13px;color:#1A1A1A;font-weight:500;line-height:1.4;transition:color 0.3s;">
+                        <p style="font-size:13px;color:#1A1A1A;font-weight:500;line-height:1.4;">
                             {{ $domaine }}
                         </p>
                     </div>
@@ -92,7 +74,7 @@
                     ['Type', ucfirst($partenaire->type)],
                     ['Portée', ucfirst($partenaire->portee)],
                     ['Pays', $partenaire->pays ?? 'Bénin'],
-                    ['Date de l\'accord', $partenaire->date_accord?->format('d M Y')],
+                    ['Date de l\'accord', $partenaire->date_accord?->translatedFormat('d M Y')],
                 ] as [$lbl, $val])
                 <div style="display:flex;justify-content:space-between;padding:12px 20px;
                             border-bottom:1px solid #f1f5f9;font-size:12px;">

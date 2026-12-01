@@ -18,7 +18,8 @@ class ChiffreCle extends Model
             'doctorants_inscrits' => Doctorant::count().'+',
             'theses_soutenues' => These::where('statut', 'soutenue')->count().'+',
             'enseignants_chercheurs' => Enseignant::count().'+',
-            'partenaires_internationaux' => Partenaire::where('portee', 'international')->count().'+',
+            // Clé historique : la tuile affiche les professeurs étrangers.
+            'partenaires_internationaux' => Enseignant::where('provenance', 'international')->count().'+',
         ];
 
         foreach ($comptages as $cle => $valeur) {

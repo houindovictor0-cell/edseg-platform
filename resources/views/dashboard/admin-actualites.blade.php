@@ -131,7 +131,7 @@
                                     </span>
                                     <span class="text-gray-300 text-xs">—</span>
                                     <span class="text-xs text-gray-500">
-                                        {{ $a->date_publication?->format('d M Y') }}
+                                        {{ $a->date_publication?->translatedFormat('d M Y') }}
                                     </span>
                                 </div>
                                 <p class="font-medium text-[#003366] text-sm leading-snug mb-1">

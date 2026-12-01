@@ -12,34 +12,18 @@
     <div id="hero-carousel" class="absolute inset-0">
 
         <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
-            <img src="/images/slide.jpg" alt="Campus UAC" class="w-full h-full object-cover">
+            <img src="/images/presentation.png" alt="Entrée principale de l'Université d'Abomey-Calavi" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-[#06421E]/90 via-[#06421E]/40 to-[#06421E]/20"></div>
         </div>
 
         <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-            <img src="/images/etude.png" alt="Doctorante ED-SEG" class="w-full h-full object-cover">
+            <img src="/images/accueil-batiment-ed-seg.jpg" alt="Bâtiment de l'École Doctorale des Sciences Économiques et de Gestion" class="w-full h-full object-cover" style="object-position: 70% center;">
             <div class="absolute inset-0 bg-gradient-to-t from-[#06421E]/90 via-[#06421E]/40 to-[#06421E]/20"></div>
         </div>
-
-        <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-            <img src="/images/presentation.png" alt="Recherche ED-SEG" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06421E]/90 via-[#06421E]/40 to-[#06421E]/20"></div>
-        </div>
-
-
-<div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-    <img src="/images/slide 1.jpg" alt="Description" class="w-full h-full object-cover">
-    <div class="absolute inset-0 bg-gradient-to-t from-[#06421E]/90 via-[#06421E]/40 to-[#06421E]/20"></div>
-</div>
-
-<div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-    <img src="/images/slide 2.jpg" alt="Description" class="w-full h-full object-cover">
-    <div class="absolute inset-0 bg-gradient-to-t from-[#06421E]/90 via-[#06421E]/40 to-[#06421E]/20"></div>
-</div>
 
     </div>
 
-    {{-- TEXTES PAR SLIDE --}}
+    {{-- TEXTE FIXE --}}
     <div class="relative max-w-screen-xl mx-auto px-6 md:px-8 w-full h-full">
 
         <div class="hero-text absolute inset-x-0 bottom-24 md:bottom-28 opacity-100 transition-opacity duration-1000 max-w-2xl">
@@ -49,36 +33,6 @@
             <div class="flex flex-wrap gap-3">
                 <a href="/formation/programme" class="bg-[#0B6E33] hover:bg-[#06421E] text-white text-sm font-semibold px-6 py-3 rounded transition flex items-center gap-2">
                     Découvrir nos programmes <span>→</span>
-                </a>
-                <a href="/admission/candidature" class="bg-[#F5B400] hover:bg-[#C99000] text-[#1A1A1A] text-sm font-semibold px-6 py-3 rounded transition">
-                    Candidater maintenant
-                </a>
-            </div>
-        </div>
-
-        <div class="hero-text absolute inset-x-0 bottom-24 md:bottom-28 opacity-0 transition-opacity duration-1000 max-w-2xl">
-            <p class="text-[#F5B400] text-xs font-bold uppercase tracking-widest mb-3">Excellence académique</p>
-            <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-5" style="font-family:'Poppins',sans-serif;">
-                L'excellence par la recherche
-            </h2>
-            <div class="flex flex-wrap gap-3">
-                <a href="/recherche/axes" class="bg-[#0B6E33] hover:bg-[#06421E] text-white text-sm font-semibold px-6 py-3 rounded transition flex items-center gap-2">
-                    Voir nos axes de recherche <span>→</span>
-                </a>
-                <a href="/admission/candidature" class="bg-[#F5B400] hover:bg-[#C99000] text-[#1A1A1A] text-sm font-semibold px-6 py-3 rounded transition">
-                    Candidater maintenant
-                </a>
-            </div>
-        </div>
-
-        <div class="hero-text absolute inset-x-0 bottom-24 md:bottom-28 opacity-0 transition-opacity duration-1000 max-w-2xl">
-            <p class="text-[#F5B400] text-xs font-bold uppercase tracking-widest mb-3">Rayonnement africain</p>
-            <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-5" style="font-family:'Poppins',sans-serif;">
-                Transformer l'Afrique de demain
-            </h2>
-            <div class="flex flex-wrap gap-3">
-                <a href="/ecole-doctorale/presentation" class="bg-[#0B6E33] hover:bg-[#06421E] text-white text-sm font-semibold px-6 py-3 rounded transition flex items-center gap-2">
-                    Découvrir l'ED-SEG <span>→</span>
                 </a>
                 <a href="/admission/candidature" class="bg-[#F5B400] hover:bg-[#C99000] text-[#1A1A1A] text-sm font-semibold px-6 py-3 rounded transition">
                     Candidater maintenant
@@ -100,9 +54,6 @@
 <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex gap-2">
     <button onclick="goToHeroSlide(0)" class="hero-dot w-2.5 h-2.5 rounded-full bg-[#F5B400] transition"></button>
     <button onclick="goToHeroSlide(1)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 transition"></button>
-    <button onclick="goToHeroSlide(2)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 transition"></button>
-    <button onclick="goToHeroSlide(3)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 transition"></button>
-    <button onclick="goToHeroSlide(4)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 transition"></button>
 </div>
 
     {{-- FLÈCHES --}}
@@ -139,16 +90,16 @@
     {{-- Article principal --}}
     @php $premiere = $actualites->first(); @endphp
     <a href="{{ route('actualites.show', $premiere->id) }}"
-       class="group grid-cols-1 lg:grid-cols-2 mb-12 overflow-hidden border border-gray-200 hover:border-[#0B6E33] transition-colors duration-300 block">
+       class="group carte-survol grid grid-cols-1 lg:grid-cols-2 mb-12 overflow-hidden">
         <div class="overflow-hidden h-72 lg:h-auto">
             <img src="{{ $premiere->image_url }}"
                  alt="{{ $premiere->titre }}"
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                 class="w-full h-full object-cover carte-image"
                  onerror="this.src='/images/edseg.jpg'">
         </div>
         <div class="p-10 lg:p-14 flex flex-col justify-center bg-white">
             <p class="text-[9px] font-bold tracking-[0.15em] uppercase text-[#C99000] mb-4">
-                {{ $premiere->categorie }} &mdash; {{ $premiere->date_publication?->format('d M Y') }}
+                {{ $premiere->categorie }} &mdash; {{ $premiere->date_publication?->translatedFormat('d M Y') }}
             </p>
             <h4 class="garamond text-3xl font-medium text-[#0B6E33] leading-snug mb-5 group-hover:text-[#128A46] transition-colors">
                 {{ $premiere->titre }}
@@ -166,16 +117,16 @@
     {{-- 3 articles suivants --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         @foreach($actualites->skip(1)->take(3) as $actu)
-        <a href="{{ route('actualites.show', $actu->id) }}" class="group block">
-            <div class="overflow-hidden h-52 mb-5">
+        <a href="{{ route('actualites.show', $actu->id) }}" class="group carte-survol block overflow-hidden">
+            <div class="overflow-hidden h-52">
                 <img src="{{ $actu->image_url }}"
                      alt="{{ $actu->titre }}"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                     class="w-full h-full object-cover carte-image"
                      onerror="this.src='/images/etudiant.png'">
             </div>
-            <div class="border-t-2 border-gray-200 group-hover:border-[#0B6E33] transition-colors duration-300 pt-5">
+            <div class="p-5">
                 <p class="text-[9px] font-bold tracking-[0.15em] uppercase text-[#C99000] mb-3">
-                    {{ $actu->categorie }} &mdash; {{ $actu->date_publication?->format('d M Y') }}
+                    {{ $actu->categorie }} &mdash; {{ $actu->date_publication?->translatedFormat('d M Y') }}
                 </p>
                 <h4 class="font-semibold text-gray-900 text-sm leading-snug mb-3 group-hover:text-[#0B6E33] transition-colors">
                     {{ $actu->titre }}
@@ -237,7 +188,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
                 @foreach($partenaires->take(12) as $partenaire)
                 <a href="/ecole-doctorale/partenaires"
-                   class="flex items-center justify-center h-24 bg-white border border-gray-200 hover:border-[#0B6E33]/40 transition grayscale hover:grayscale-0 p-4">
+                   class="carte-survol flex items-center justify-center h-24 grayscale hover:grayscale-0 p-4">
                     <img src="{{ $partenaire->logo_url }}" alt="{{ $partenaire->nom }}" class="max-h-full max-w-full object-contain">
                 </a>
                 @endforeach
@@ -403,9 +354,9 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach($seminairesAVenir as $sem)
-                <a href="{{ route('formation.seminaire', $sem->id) }}" class="group block bg-white/5 hover:bg-white/10 border border-white/10 transition p-6">
+                <a href="{{ route('formation.seminaire', $sem->id) }}" class="group carte-levee block bg-white/5 hover:bg-white/10 border border-white/10 p-6">
                     <p class="text-[#F5B400] text-xs font-semibold uppercase tracking-widest mb-3">
-                        {{ $sem->date?->format('d M Y') }} — {{ $sem->heure_debut_lisible }}
+                        {{ $sem->date?->translatedFormat('d M Y') }} — {{ $sem->heure_debut_lisible }}
                     </p>
                     <h4 class="text-white font-semibold text-base leading-snug mb-3 group-hover:text-[#F5B400] transition">
                         {{ $sem->titre }}
@@ -432,15 +383,15 @@
             Tout ce dont vous avez besoin, ici.
         </h3>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="texte-non-justifie grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
 
             @foreach([
                 ['01', 'Déposer une candidature', 'Consultez les conditions d\'accès et accédez au formulaire de candidature en ligne pour le doctorat.', 'Candidater', '/admission/candidature', '#0B6E33', 'white'],
-                ['02', 'Bibliothèque des thèses', 'Consultez et téléchargez les 85 thèses soutenues au sein de l\'ED-SEG.', 'Consulter', '/recherche/theses', '#F5B400', 'dark'],
+                ['02', 'Bibliothèque des thèses', 'Consultez les thèses soutenues au sein de l\'ED-SEG.', 'Consulter', '/recherche/theses', '#F5B400', 'dark'],
                 ['03', 'Séminaires doctoraux', 'Calendrier des séminaires scientifiques et supports des sessions passées.', 'Voir le calendrier', '/formation/seminaires', '#CE1126', 'white'],
                 ['04', 'Espace administration', 'Accès réservé à l\'équipe administrative de l\'ED-SEG.', 'Se connecter', '/login', '#F5B400', 'dark'],            ] as [$num, $titre, $desc, $cta, $url, $couleur, $ton])
             <a href="{{ $url }}"
-               class="group relative overflow-hidden block rounded-xl transition-transform duration-300 hover:-translate-y-1.5"
+               class="group carte-levee relative overflow-hidden block rounded-xl"
                style="background:{{ $couleur }};">
 
                 <div class="relative z-10 p-8 lg:p-9 flex flex-col min-h-[280px]">

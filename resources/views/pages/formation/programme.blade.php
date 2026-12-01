@@ -70,7 +70,7 @@
                     ['🌐', 'Commerce International', 'Échanges et intégration régionale'],
                 ] as [$icon, $titre, $desc])
 
-                <div class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                <div class="carte-survol p-5">
 
                     <div class="flex items-start gap-4">
                         <span class="text-2xl">{{ $icon }}</span>

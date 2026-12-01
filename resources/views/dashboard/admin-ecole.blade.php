@@ -14,6 +14,10 @@
 <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
+@if(session('error'))
+<div class="alert alert-error">{{ session('error') }}</div>
+@endif
+
 <form action="{{ route('admin.ecole.update') }}" method="POST">
     @csrf @method('PUT')
 
@@ -57,9 +61,10 @@
                     <label class="form-label">{{ $infos['google_maps_lien']->label }}</label>
                     <input type="url" name="infos[google_maps_lien]"
                            value="{{ $infos['google_maps_lien']->valeur }}" class="form-input"
-                           placeholder="https://www.google.com/maps/place/...">
+                           placeholder="https://maps.app.goo.gl/...">
                     <p style="font-size:10px; color:var(--text-muted); margin-top:6px; font-family:'JetBrains Mono', monospace;">
-                        Colle ici le lien de partage Google Maps du campus (bouton "Partager" sur Google Maps). Sinon, la carte du site utilisera le champ Adresse ci-dessus.
+                        Sur Google Maps, ouvrez le lieu de l'École, cliquez sur « Partager » puis « Copier le lien », et collez-le ici.
+                        Le lien de la barre d'adresse du navigateur fonctionne aussi. Sans lien, la carte recherche le champ Adresse ci-dessus, ce qui est moins précis.
                     </p>
                 </div>
                 @endif

@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             ChiffresClesSeeder::class,
             LaboratoireSeeder::class,
             EnseignantSeeder::class,
+            DoctorantSeeder::class,
             PublicationSeeder::class,
             TheseSeeder::class,
             TheseGestionSeeder::class,
@@ -22,7 +23,7 @@ class DatabaseSeeder extends Seeder
             SpecialiteSeeder::class,
             AxesRechercheSeeder::class,
             SeminaireSeeder::class,
-            ActualiteRicheSeeder::class,
+            ActualiteSeeder::class,
         ]);
     }
 }

@@ -95,58 +95,6 @@
 
 
 /* =====================================================
-   NAVIGATION
-   ===================================================== */
-
-
-nav {
-
-    border-radius: 10px;
-
-    overflow: hidden;
-
-    border: 1px solid var(--border);
-
-    margin-bottom: 30px !important;
-}
-
-
-
-nav a {
-
-    font-size: 13px !important;
-
-    font-weight: 700 !important;
-
-    padding: 16px 28px !important;
-
-    background: white !important;
-
-    color: var(--blue-primary) !important;
-
-}
-
-
-
-nav a:hover {
-
-    background: var(--blue-light) !important;
-
-}
-
-
-
-nav a[style*="#003366"] {
-
-    background: var(--blue-primary) !important;
-
-    color: white !important;
-
-}
-
-
-
-/* =====================================================
    STATISTIQUES
    ===================================================== */
 

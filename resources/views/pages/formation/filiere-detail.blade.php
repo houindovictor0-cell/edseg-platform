@@ -58,7 +58,6 @@
             <div style="display:flex; gap:32px; margin-top:32px; flex-wrap:wrap;">
                 @foreach([
                     ['Durée', $specialite->duree_annees . ' ans'],
-                    ['Places disponibles', $specialite->places_disponibles],
                     ['Responsable', $specialite->responsable ?? 'ED-SEG'],
                 ] as [$lbl, $val])
                 <div style="border-left:2px solid rgba(245,180,0,0.5); padding-left:16px;">
@@ -220,13 +219,11 @@
                     Que fait-on après le doctorat ?
                 </h2>
 
-                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1px; background:#e5e7eb; margin-bottom:24px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
                     @foreach(array_filter(array_map('trim', explode(',', $specialite->debouches))) as $debouche)
-                    <div style="background:white; padding:20px; position:relative; overflow:hidden; transition:background 0.3s; cursor:default;"
-                         onmouseover="this.style.background='#0B6E33'; this.querySelector('p').style.color='white';"
-                         onmouseout="this.style.background='white'; this.querySelector('p').style.color='#374151';">
+                    <div class="carte-survol texte-non-justifie" style="padding:20px;">
                         <div style="width:24px; height:2px; background:#F5B400; margin-bottom:12px;"></div>
-                        <p style="font-size:12px; color:#374151; font-weight:500; line-height:1.4; transition:color 0.3s;">
+                        <p style="font-size:12px; color:#374151; font-weight:500; line-height:1.4;">
                             {{ $debouche }}
                         </p>
                     </div>
@@ -253,7 +250,6 @@
                         ['Spécialité', $specialite->nom],
                         ['Code', $specialite->code],
                         ['Durée', $specialite->duree_annees . ' ans (max. ' . ($specialite->duree_annees + 2) . ' ans)'],
-                        ['Places', $specialite->places_disponibles . ' places / an'],
                         ['Diplôme', 'Doctorat (LMD)'],
                         ['Langue', 'Français'],
                         ['Accréditation', 'CAMES'],

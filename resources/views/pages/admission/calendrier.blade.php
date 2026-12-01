@@ -23,7 +23,7 @@ image="/images/slide.jpg"
             ['Dépôt des dossiers de candidature', 'Du 8 au 30 septembre 2025, 16 h', 'termine', 'Les dossiers étaient reçus au Secrétariat Administratif de l\'École, au Campus Universitaire de Cotonou – Gbégamey. Le 30 septembre à 16 h était un délai de rigueur.'],
             ['Prochaine campagne d\'admission', 'Dates à annoncer', 'a_venir', 'Les dates de la prochaine campagne seront publiées par communiqué officiel de l\'École Doctorale.'],
         ] as [$etape, $date, $statut, $detail])
-        <div class="flex gap-5 p-5 border border-gray-200 hover:border-[#0B6E33] transition items-start">
+        <div class="carte-survol flex gap-5 p-5 items-start">
             <div class="flex-shrink-0 w-3 h-3 rounded-full mt-1.5
                 {{ $statut === 'termine' ? 'bg-[#0B6E33]' : ($statut === 'en_cours' ? 'bg-[#F5B400]' : 'bg-gray-300') }}">
             </div>

@@ -157,25 +157,27 @@
             Nous trouver sur la carte
         </h3>
         @php
-            $adresseCarte = $infosEcole['adresse']->valeur ?? 'Campus UAC, Abomey-Calavi, Bénin';
-            $lienCarte = $infosEcole['google_maps_lien']->valeur ?? '';
-
-            if ($lienCarte && (str_contains($lienCarte, '/maps/embed') || str_contains($lienCarte, 'output=embed'))) {
-                $carteSrc = $lienCarte;
-            } elseif ($lienCarte && preg_match('/(-?\d+\.\d+),\s*(-?\d+\.\d+)/', $lienCarte, $coords)) {
-                $carteSrc = "https://www.google.com/maps?q={$coords[1]},{$coords[2]}&z=16&output=embed";
-            } else {
-                $carteSrc = 'https://www.google.com/maps?q=' . urlencode($adresseCarte) . '&output=embed';
-            }
+            $carte = \App\Services\LienGoogleMaps::carte(
+                $infosEcole['google_maps_lien']->valeur ?? '',
+                $infosEcole['adresse']->valeur ?? 'Campus UAC, Abomey-Calavi, Bénin'
+            );
         @endphp
         <div style="border:1px solid #e5e7eb;">
             <iframe
-                src="{{ $carteSrc }}"
+                src="{{ $carte['integration'] }}"
+                title="Carte de localisation de l'ED-SEG"
                 width="100%" height="400" style="border:0; display:block;"
                 allowfullscreen loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade">
             </iframe>
         </div>
+        <a href="{{ $carte['itineraire'] }}" target="_blank" rel="noopener"
+           style="display:inline-block; margin-top:16px; background:#0B6E33; color:white; text-decoration:none;
+                  padding:14px 32px; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; transition:background 0.2s;"
+           onmouseover="this.style.background='#128A46'"
+           onmouseout="this.style.background='#0B6E33'">
+            Itinéraire →
+        </a>
     </div>
 </section>
 

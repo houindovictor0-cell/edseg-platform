@@ -30,7 +30,7 @@ class Specialite extends Model
     public function getImageUrlAttribute(): string
     {
         if (!$this->image) {
-            return '/images/logo-2.png';
+            return '/images/slide.jpg';
         }
         if (str_starts_with($this->image, 'http')) {
             return $this->image;

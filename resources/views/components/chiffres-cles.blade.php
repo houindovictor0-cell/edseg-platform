@@ -7,7 +7,7 @@
                 ['doctorants_inscrits', 'Doctorants inscrits', '#0B6E33', 'M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.42A12.083 12.083 0 0121 17.5V19a2 2 0 01-2 2H5a2 2 0 01-2-2v-1.5a12.083 12.083 0 012.84-6.42L12 14z'],
                 ['theses_soutenues', 'Thèses soutenues', '#F5B400', 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
                 ['enseignants_chercheurs', 'Enseignants-chercheurs', '#CE1126', 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-2.13a4 4 0 100-8 4 4 0 000 8zm6 3.13a4 4 0 010 6.74M7 12.13a4 4 0 000 6.74'],
-                ['partenaires_internationaux', 'Partenaires internationaux', '#0B6E33', 'M21 12a9 9 0 11-18 0 9 9 0 0118 0z M3.6 9h16.8 M3.6 15h16.8 M12 3a15 15 0 014 9 15 15 0 01-4 9 15 15 0 01-4-9 15 15 0 014-9z'],
+                ['partenaires_internationaux', 'Professeurs étrangers', '#0B6E33', 'M21 12a9 9 0 11-18 0 9 9 0 0118 0z M3.6 9h16.8 M3.6 15h16.8 M12 3a15 15 0 014 9 15 15 0 01-4 9 15 15 0 01-4-9 15 15 0 014-9z'],
             ] as [$cle, $label, $couleur, $icone])
             <div class="flex items-center gap-4 px-2 md:px-4 pt-6 md:pt-0">
                 <div class="w-14 h-14 rounded-full flex items-center justify-center shrink-0" style="background:{{ $couleur }};">

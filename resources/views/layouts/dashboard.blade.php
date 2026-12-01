@@ -341,8 +341,12 @@
                 <x-icon name="users" class="icon" /> Utilisateurs
             </a>
             <a href="{{ route('admin.documents') }}"
-               class="nav-item {{ request()->routeIs('admin.documents*') ? 'active' : '' }}">
+               class="nav-item {{ request()->routeIs('admin.documents*') && ! ($rubriqueTextes ?? false) ? 'active' : '' }}">
                 <x-icon name="doc-text" class="icon" /> Documents & Résultats
+            </a>
+            <a href="{{ route('admin.documents', ['rubrique' => 'textes']) }}"
+               class="nav-item {{ ($rubriqueTextes ?? false) ? 'active' : '' }}">
+                <x-icon name="doc-text" class="icon" /> Textes & Arrêtés
             </a>
             <a href="{{ route('admin.photos') }}"
                class="nav-item {{ request()->routeIs('admin.photos*') ? 'active' : '' }}">

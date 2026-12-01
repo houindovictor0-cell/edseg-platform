@@ -10,10 +10,28 @@ use Illuminate\Support\Facades\Storage;
 
 class DocumentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $documents = Document::orderBy('created_at', 'desc')->get();
-        return view('dashboard.admin-documents', compact('documents'));
+        $rubriqueTextes = $request->query('rubrique') === 'textes';
+        $documents = $this->liste($rubriqueTextes);
+
+        return view('dashboard.admin-documents', compact('documents', 'rubriqueTextes'));
+    }
+
+    /** Les textes et arrêtés ont leur propre rubrique ; les autres documents restent ensemble. */
+    private function liste(bool $rubriqueTextes)
+    {
+        $query = Document::orderBy('created_at', 'desc');
+
+        return $rubriqueTextes
+            ? $query->whereIn('categorie', Document::CATEGORIES_TEXTES)->get()
+            : $query->whereNotIn('categorie', Document::CATEGORIES_TEXTES)->get();
+    }
+
+    private function retour(bool $rubriqueTextes, string $message)
+    {
+        return redirect()->route('admin.documents', $rubriqueTextes ? ['rubrique' => 'textes'] : [])
+            ->with('success', $message);
     }
 
     public function store(Request $request)
@@ -21,7 +39,7 @@ class DocumentController extends Controller
         $request->validate([
             'titre'         => 'required|string|max:200',
             'description'   => 'nullable|string',
-            'categorie'     => 'required|in:formulaire,guide,charte,rapport,resultat,autre',
+            'categorie'     => 'required|in:formulaire,guide,charte,rapport,resultat,autre,texte,arrete',
             'type_resultat' => 'required_if:categorie,resultat|nullable|in:preselection,test_prepa,annuel',
             'annee'         => 'nullable|string|max:9',
             'acces'         => 'required|in:public,membres',
@@ -41,15 +59,16 @@ class DocumentController extends Controller
             "Catégorie : {$document->categorie}"
         );
 
-        return redirect()->route('admin.documents')
-            ->with('success', 'Document publié avec succès.');
+        return $this->retour($document->estUnTexteOfficiel(), 'Document publié avec succès.');
     }
 
     public function edit($id)
     {
         $document  = Document::findOrFail($id);
-        $documents = Document::orderBy('created_at', 'desc')->get();
-        return view('dashboard.admin-documents', compact('documents', 'document'));
+        $rubriqueTextes = $document->estUnTexteOfficiel();
+        $documents = $this->liste($rubriqueTextes);
+
+        return view('dashboard.admin-documents', compact('documents', 'document', 'rubriqueTextes'));
     }
 
     public function update(Request $request, $id)
@@ -59,7 +78,7 @@ class DocumentController extends Controller
         $request->validate([
             'titre'         => 'required|string|max:200',
             'description'   => 'nullable|string',
-            'categorie'     => 'required|in:formulaire,guide,charte,rapport,resultat,autre',
+            'categorie'     => 'required|in:formulaire,guide,charte,rapport,resultat,autre,texte,arrete',
             'type_resultat' => 'required_if:categorie,resultat|nullable|in:preselection,test_prepa,annuel',
             'annee'         => 'nullable|string|max:9',
             'acces'         => 'required|in:public,membres',
@@ -82,8 +101,7 @@ class DocumentController extends Controller
             $id
         );
 
-        return redirect()->route('admin.documents')
-            ->with('success', 'Document mis à jour.');
+        return $this->retour($document->estUnTexteOfficiel(), 'Document mis à jour.');
     }
 
     public function destroy($id)
@@ -93,10 +111,10 @@ class DocumentController extends Controller
 
         Logger::log("Document supprimé — {$document->titre}", 'Document', $id);
 
+        $rubriqueTextes = $document->estUnTexteOfficiel();
         $document->delete();
 
-        return redirect()->route('admin.documents')
-            ->with('success', 'Document supprimé.');
+        return $this->retour($rubriqueTextes, 'Document supprimé.');
     }
 
     public function telecharger($id)

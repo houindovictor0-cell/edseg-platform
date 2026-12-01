@@ -29,7 +29,7 @@
     @if($actualites->count())
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         @foreach($actualites as $actu)
-        <article class="group border-t-2 border-gray-200 hover:border-[#0B6E33] pt-5 transition">
+        <article class="group carte-survol p-4">
             @if($actu->image)
 <img
     src="{{ $actu->image_url }}"
@@ -47,7 +47,7 @@
             </h4>
             <p class="text-[#1A1A1A] text-sm mb-4 leading-relaxed">{{ Str::limit($actu->contenu, 100) }}</p>
             <div class="flex justify-between items-center">
-                <span class="text-xs text-[#CE1126]">{{ $actu->date_publication?->format('d M Y') }}</span>
+                <span class="text-xs text-[#CE1126]">{{ $actu->date_publication?->translatedFormat('d M Y') }}</span>
                 <a href="{{ route('actualites.show', $actu->id) }}"
                    class="text-xs font-semibold text-[#0B6E33] hover:underline">Lire →</a>
             </div>

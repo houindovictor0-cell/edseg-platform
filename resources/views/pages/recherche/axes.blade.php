@@ -19,7 +19,7 @@
     @else
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         @foreach($axes as $i => $axe)
-        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-[#0B6E33] hover:shadow-md transition">
+        <div class="carte-survol overflow-hidden">
             <div class="h-40 overflow-hidden relative">
                 <img src="{{ $axe->image_url }}" alt="{{ $axe->titre }}" class="w-full h-full object-cover">
                 <span class="absolute top-3 left-3 bg-white/90 text-[#0B6E33] text-xs font-bold px-2.5 py-1 rounded">
@@ -71,7 +71,7 @@
     @else
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         @foreach($publications as $publication)
-        <article class="group border-t-2 border-gray-200 hover:border-[#0B6E33] pt-5 transition">
+        <article class="group carte-survol p-4">
             <img src="{{ $publication->photo_url }}" alt="{{ $publication->titre }}"
                  class="w-full h-44 object-cover mb-4">
             <div class="flex items-center gap-2 mb-2">

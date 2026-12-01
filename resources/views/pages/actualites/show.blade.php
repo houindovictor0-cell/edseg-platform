@@ -19,7 +19,7 @@
                 </span>
                 <span class="text-[#CE1126]">—</span>
                 <span class="text-xs text-[#1A1A1A]">
-                    {{ $actualite->date_publication?->format('d M Y') }}
+                    {{ $actualite->date_publication?->translatedFormat('d M Y') }}
                 </span>
                 <span class="text-[#CE1126]">—</span>
                 <span class="text-xs text-[#1A1A1A]">
@@ -83,7 +83,7 @@
                     @foreach($recentes as $r)
                     <a href="{{ route('actualites.show', $r->id) }}" class="group block border-b border-gray-100 pb-6">
                         <p class="text-[10px] font-semibold tracking-widest uppercase text-[#CE1126] mb-2 group-hover:text-[#C99000] transition">
-                            {{ $r->categorie }} — {{ $r->date_publication?->format('d M Y') }}
+                            {{ $r->categorie }} — {{ $r->date_publication?->translatedFormat('d M Y') }}
                         </p>
                         <p class="text-sm font-medium text-[#1A1A1A] group-hover:text-[#0B6E33] leading-snug transition">
                             {{ Str::limit($r->titre, 70) }}

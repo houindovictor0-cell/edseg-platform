@@ -8,9 +8,9 @@ use App\Models\Enseignant;
 
 class TheseGestionSeeder extends Seeder
 {
-    public function run(): void
+    public static function donnees(): array
     {
-        $theses = [
+        return [
 
             // ── 2009 ─────────────────────────────────────────────────────
             ['nom' => 'SYLLA DOUCOURE',  'prenom' => 'Karima',              'titre' => 'Les Déterminants de la stagnation des Micro Entreprises: Analyse théorique et Etude Empirique auprès d\'un échantillon de Micro Entreprises Béninoises', 'annee' => 2009, 'option' => 'Gestion'],
@@ -209,14 +209,21 @@ class TheseGestionSeeder extends Seeder
             ['nom' => 'WOTO',            'prenom' => 'Tété Sognicaca Francine','titre' => 'Professionnalisation des clubs de football et performance sportive au Bénin: Le rôle du profil du coach sportif',                                   'annee' => 2025, 'option' => 'Gestion'],
             ['nom' => 'YENONFAN',        'prenom' => 'Ruffin',               'titre' => 'Digitalisation et performance commerciale des PME béninoises : Rôle du dirigeant',                                                                     'annee' => 2025, 'option' => 'Gestion'],
         ];
+    }
+
+    public function run(): void
+    {
+        $theses = self::donnees();
 
         foreach ($theses as $data) {
-            These::create([
-                'titre'           => $data['titre'],
+            These::firstOrCreate([
+                'titre' => $data['titre'],
+                'auteur' => \App\Services\CorrectionTheses::nomComplet($data),
+            ], [
                 'statut'          => 'soutenue',
                 'publiee'         => true,
                 'date_soutenance' => \Carbon\Carbon::create($data['annee'], 6, 30),
-                'mot_cles'        => 'gestion, PME, Bénin, performance, gouvernance',
+                'mot_cles'        => null,
                 'directeur_id'    => null,
                 'doctorant_id'    => null,
                 'jury'            => null,
@@ -224,7 +231,7 @@ class TheseGestionSeeder extends Seeder
             ]);
         }
 
-        $this->command->info(count($theses) . ' thèses en Gestion créées avec succès.');
+        $this->command?->info(count($theses) . ' thèses en Gestion créées avec succès.');
     }
 }
 

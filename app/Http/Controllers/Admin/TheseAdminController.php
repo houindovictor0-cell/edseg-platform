@@ -24,7 +24,8 @@ class TheseAdminController extends Controller
 {
     $request->validate([
         'titre'        => 'required|string|max:500',
-        'doctorant_id' => 'required|exists:doctorants,id',
+        'auteur'       => 'nullable|string|max:255',
+        'doctorant_id' => 'nullable|required_without:auteur|exists:doctorants,id',
         'directeur_id' => 'required|exists:enseignants,id',
         'date_debut'   => 'required|date',
         'fichier'      => 'nullable|file|mimes:pdf|max:15360',
@@ -55,7 +56,11 @@ public function update(Request $request, $id)
     $these = These::findOrFail($id);
 
     $request->validate([
-        'fichier' => 'nullable|file|mimes:pdf|max:15360',
+        'titre'        => 'sometimes|required|string|max:500',
+        'auteur'       => 'nullable|string|max:255',
+        'doctorant_id' => 'nullable|exists:doctorants,id',
+        'directeur_id' => 'nullable|exists:enseignants,id',
+        'fichier'      => 'nullable|file|mimes:pdf|max:15360',
     ]);
 
     $data = $request->except('fichier');

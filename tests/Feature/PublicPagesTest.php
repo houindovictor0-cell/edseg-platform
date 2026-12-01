@@ -38,6 +38,7 @@ class PublicPagesTest extends TestCase
             'international' => ['/cooperation/international'],
             'mobilite' => ['/cooperation/mobilite'],
             'actualites' => ['/actualites'],
+            'textes et arretes' => ['/textes-et-arretes'],
             'contact' => ['/contact'],
         ];
     }

@@ -366,16 +366,16 @@
 
         <div class="left-stats left-content">
             <div class="left-stat">
-                <div class="val">{{ $chiffresEcole['doctorants_inscrits']->valeur ?? '120' }}+</div>
+                <div class="val">{{ $chiffresEcole['doctorants_inscrits']->valeur ?? '—' }}</div>
                 <div class="lbl">Doctorants</div>
             </div>
             <div class="left-stat">
-                <div class="val">{{ $chiffresEcole['theses_soutenues']->valeur ?? '85' }}</div>
+                <div class="val">{{ $chiffresEcole['theses_soutenues']->valeur ?? '—' }}</div>
                 <div class="lbl">Thèses soutenues</div>
             </div>
             <div class="left-stat">
-                <div class="val">{{ $chiffresEcole['partenaires_internationaux']->valeur ?? '12' }}</div>
-                <div class="lbl">Partenaires</div>
+                <div class="val">{{ $chiffresEcole['partenaires_internationaux']->valeur ?? '—' }}</div>
+                <div class="lbl">Professeurs étrangers</div>
             </div>
         </div>
     </div>
